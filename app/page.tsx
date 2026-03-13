@@ -16,6 +16,56 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
+const RenderIcon = ({ className = "w-5 h-5 mr-2" }: { className?: string }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    role="img"
+    aria-label="Render"
+  >
+    <title>Render</title>
+    <circle cx="12" cy="12" r="11" fill="#46E3B7" />
+    <text
+      x="12"
+      y="16"
+      textAnchor="middle"
+      fontSize="12"
+      fontFamily="Arial, sans-serif"
+      fill="#0b1a1a"
+      fontWeight="700"
+    >
+      R
+    </text>
+  </svg>
+);
+
+const RailwayIcon = ({
+  className = "w-5 h-5 mr-2",
+}: {
+  className?: string;
+}) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    role="img"
+    aria-label="Railway"
+  >
+    <title>Railway</title>
+    <circle cx="12" cy="12" r="11" fill="#A855F7" />
+    <text
+      x="12"
+      y="16"
+      textAnchor="middle"
+      fontSize="12"
+      fontFamily="Arial, sans-serif"
+      fill="#14051f"
+      fontWeight="700"
+    >
+      R
+    </text>
+  </svg>
+);
+
 export default function Portfolio() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -1909,7 +1959,83 @@ export default function Portfolio() {
                   target="_blank"
                   className="inline-flex items-center text-white rounded-md hover:text-gray-300 hover:shadow-[0_0_15px_rgba(168,85,247,0.6)] transition-all duration-300 px-5 py-5"
                 >
-                  <Github className="w-5 h-5 mr-2" />
+                  <RenderIcon className="w-5 h-5 mr-2" />
+                  Visiter la plateforme
+                  <ExternalLink className="w-4 h-4 ml-1" />
+                </Link>
+              </div>
+
+              {/* Project 3 */}
+              <div className="border border-gray-800 rounded-xl group hover:shadow-[0_0_30px_rgba(16,185,129,0.4)] backdrop-blur-sm transition-all duration-300 rounded-xl">
+                <div className="relative h-64 bg-gradient-to-br from-emerald-900/20 to-emerald-600/20 rounded-xl overflow-hidden mb-6">
+                  <Image
+                    src="/icefripshop.png?height=256&width=400"
+                    alt="IceFripShop"
+                    fill
+                    className="object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+                  />
+                </div>
+                <h3 className="text-2xl font-medium text-white mb-3 pl-7">
+                  IceFripShop
+                </h3>
+                <p className="text-gray-400 mb-4 leading-relaxed px-5">
+                  Boutique en ligne dédiée à la friperie avec une expérience
+                  d'achat fluide et rapide.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-6 pl-5">
+                  {["FastApi", "Next.js", "Git"].map((tech) => (
+                    <span
+                      key={tech}
+                      className="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <Link
+                  href="https://icefripshop-1.onrender.com/"
+                  target="_blank"
+                  className="inline-flex items-center text-white rounded-md hover:text-gray-300 hover:shadow-[0_0_15px_rgba(16,185,129,0.6)] transition-all duration-300 px-5 py-5"
+                >
+                  <RenderIcon className="w-5 h-5 mr-2" />
+                  Visiter la boutique
+                  <ExternalLink className="w-4 h-4 ml-1" />
+                </Link>
+              </div>
+
+              {/* Project 4 */}
+              <div className="border border-gray-800 rounded-xl group hover:shadow-[0_0_30px_rgba(59,130,246,0.4)] backdrop-blur-sm transition-all duration-300 rounded-xl">
+                <div className="relative h-64 bg-gradient-to-br from-blue-900/20 to-blue-600/20 rounded-xl overflow-hidden mb-6">
+                  <Image
+                    src="/gabonculture.png?height=256&width=400"
+                    alt="Gabon Culture Urbaine"
+                    fill
+                    className="object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+                  />
+                </div>
+                <h3 className="text-2xl font-medium text-white mb-3 pl-7">
+                  Gabon Culture Urbaine
+                </h3>
+                <p className="text-gray-400 mb-4 leading-relaxed px-5">
+                  Plateforme dédiée à la mise en avant de la culture urbaine
+                  gabonaise et de ses événements.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-6 pl-5">
+                  {["Next.js", "FastApi", "Git"].map((tech) => (
+                    <span
+                      key={tech}
+                      className="bg-gray-800 text-gray-300 px-3 py-1 rounded-full text-sm"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <Link
+                  href="https://gaboncultureurbaine.up.railway.app/"
+                  target="_blank"
+                  className="inline-flex items-center text-white rounded-md hover:text-gray-300 hover:shadow-[0_0_15px_rgba(59,130,246,0.6)] transition-all duration-300 px-5 py-5"
+                >
+                  <RailwayIcon className="w-5 h-5 mr-2" />
                   Visiter la plateforme
                   <ExternalLink className="w-4 h-4 ml-1" />
                 </Link>
