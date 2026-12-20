@@ -30,7 +30,7 @@ export function Glows({ variant = "a" }: { variant?: "a" | "b" | "tall" }) {
         <div
           key={i}
           data-glow
-          className={`anim-glow absolute rounded-full opacity-[0.10] blur-3xl dark:opacity-[0.16] ${spot.cls}`}
+          className={`anim-glow absolute rounded-full opacity-[0.22] blur-3xl dark:opacity-[0.34] ${spot.cls}`}
           style={{ backgroundColor: spot.c, animationDelay: spot.delay }}
         />
       ))}

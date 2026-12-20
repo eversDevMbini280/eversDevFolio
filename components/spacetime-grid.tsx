@@ -6,8 +6,7 @@ import { useEffect, useRef } from "react"
  * Tissu d'espace-temps vu de dessus : une grille qui ondule comme de l'eau (houle).
  * - la hauteur de la vague éclaircit / assombrit les lignes (crête = clair, creux = sombre) ;
  * - les nœuds glissent latéralement (vagues de type Gerstner) ;
- * - la grille est effacée là où se trouvent les taches colorées (éléments [data-glow] du parent) :
- *   elle ne reste visible que dans les zones sombres.
+ * - la grille n'est visible que sous les taches colorées (éléments [data-glow] du parent).
  */
 const WAVES = [
   // direction (rad), longueur d'onde (px), amplitude, vitesse
@@ -33,6 +32,8 @@ export function SpacetimeGrid() {
     let raf = 0
     let visible = true
     let last = 0
+    const mask = document.createElement("canvas")
+    const mctx = mask.getContext("2d")!
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 1.5)
@@ -40,6 +41,8 @@ export function SpacetimeGrid() {
       h = canvas.clientHeight
       canvas.width = Math.max(1, Math.round(w * dpr))
       canvas.height = Math.max(1, Math.round(h * dpr))
+      mask.width = canvas.width
+      mask.height = canvas.height
     }
 
     const draw = (t: number) => {
@@ -104,28 +107,33 @@ export function SpacetimeGrid() {
         ctx.stroke(paths[lv])
       }
 
-      // on efface la grille sous les taches colorées : elle ne reste que dans le sombre
+      // on ne garde la grille que sous les taches colorées (masque cumulé des taches)
       const base = canvas.getBoundingClientRect()
-      ctx.globalCompositeOperation = "destination-out"
+      mctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      mctx.globalCompositeOperation = "source-over"
+      mctx.clearRect(0, 0, w, h)
       host.querySelectorAll<HTMLElement>("[data-glow]").forEach((el) => {
         const r = el.getBoundingClientRect()
         const cx = r.left - base.left + r.width / 2
         const cy = r.top - base.top + r.height / 2
-        const rx = r.width * 0.95
-        const ry = r.height * 0.95
-        ctx.save()
-        ctx.translate(cx, cy)
-        ctx.scale(1, ry / rx)
-        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx)
+        const rx = r.width * 0.68
+        const ry = r.height * 0.68
+        mctx.save()
+        mctx.translate(cx, cy)
+        mctx.scale(1, ry / rx)
+        const g = mctx.createRadialGradient(0, 0, 0, 0, 0, rx)
         g.addColorStop(0, "rgba(0,0,0,1)")
-        g.addColorStop(0.5, "rgba(0,0,0,1)")
+        g.addColorStop(0.45, "rgba(0,0,0,0.95)")
         g.addColorStop(1, "rgba(0,0,0,0)")
-        ctx.fillStyle = g
-        ctx.beginPath()
-        ctx.arc(0, 0, rx, 0, Math.PI * 2)
-        ctx.fill()
-        ctx.restore()
+        mctx.fillStyle = g
+        mctx.beginPath()
+        mctx.arc(0, 0, rx, 0, Math.PI * 2)
+        mctx.fill()
+        mctx.restore()
       })
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      ctx.globalCompositeOperation = "destination-in"
+      ctx.drawImage(mask, 0, 0)
     }
 
     const loop = (now: number) => {
