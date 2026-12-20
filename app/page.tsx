@@ -143,18 +143,15 @@ export default function Portfolio() {
                   transitionDelay: "400ms",
                 }}
               />
-              <div className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-center text-xs sm:text-sm">
-                {projects.map((project) => (
-                  <a
-                    key={project.slug}
-                    href={`/projets/${project.slug}`}
-                    className="transition-opacity hover:opacity-70"
-                    style={{ color: project.color.rainbow }}
-                  >
-                    {project.name}
-                  </a>
-                ))}
-              </div>
+              <p
+                className="mx-auto mt-3 w-fit bg-clip-text text-center text-base font-medium tracking-wide text-transparent sm:text-lg"
+                style={{
+                  backgroundImage: "linear-gradient(90deg, #22c55e 0%, #a3e635 25%, #f59e0b 50%, #f76b1e 75%, #ef4444 100%)",
+                  WebkitBackgroundClip: "text",
+                }}
+              >
+                MUPUNU InformatiX
+              </p>
             </div>
           </Reveal>
         </section>
