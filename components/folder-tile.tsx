@@ -24,16 +24,12 @@ export function FolderTile({
         aria-haspopup="dialog"
         className="folder-tile group flex min-h-[13rem] w-full flex-col items-center justify-center rounded-2xl border border-border bg-card px-5 py-6 text-center shadow-soft outline-none transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/30 focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <span className="folder" aria-hidden>
-          <span className="folder-back" />
-          <span className="folder-icons">
-            {items.slice(0, 4).map((logo, i) => (
-              <span key={logo} className="folder-icon" style={{ ["--i" as string]: i }}>
-                <BrandIcon name={logo} className="h-5 w-5 text-foreground" />
-              </span>
-            ))}
-          </span>
-          <span className="folder-front" />
+        <span className="ios-folder" aria-hidden>
+          {items.slice(0, 4).map((logo) => (
+            <span key={logo} className="ios-mini">
+              <BrandIcon name={logo} className="h-6 w-6 text-foreground" />
+            </span>
+          ))}
         </span>
         <span className="mt-4 font-pixel text-base leading-snug">{title}</span>
         <span className="mt-1.5 text-xs text-muted-foreground">

@@ -223,84 +223,47 @@
 }
 
 
-/* ---- Dossier animé (compétences) ---- */
-.folder {
-  position: relative;
-  display: block;
-  width: 7.5rem;
+/* ---- Dossier façon iPhone : une icône qui contient plusieurs petites icônes ---- */
+.ios-folder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  width: 5.5rem;
   height: 5.5rem;
-  animation: folder-nudge 5s ease-in-out infinite;
-}
-.folder-back {
-  position: absolute;
-  inset: 0.6rem 0 0 0;
-  border-radius: 0.6rem;
-  background: linear-gradient(135deg, #e830c838, #20d0e038);
+  padding: 0.6rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(145deg, #e830c838, #7090e033 55%, #20d0e038);
   border: 1px solid hsl(var(--border));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 10px 24px -12px rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(8px);
+  animation: ios-jiggle 5s ease-in-out infinite;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.folder-back::before {
-  content: "";
-  position: absolute;
-  left: 0.5rem;
-  top: -0.55rem;
-  width: 2.6rem;
-  height: 0.7rem;
-  border-radius: 0.4rem 0.4rem 0 0;
-  background: linear-gradient(135deg, #e830c860, #b060d060);
-  border: 1px solid hsl(var(--border));
-  border-bottom: 0;
-}
-.folder-icons {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 2.7rem;
+.ios-mini {
   display: flex;
-  justify-content: center;
-  gap: 0.15rem;
-}
-.folder-icon {
-  display: inline-flex;
-  height: 2rem;
-  width: 2rem;
   align-items: center;
   justify-content: center;
-  border-radius: 0.5rem;
-  background: hsl(var(--background));
-  border: 1px solid hsl(var(--border));
-  box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.3);
-  transform: translateY(0) rotate(calc((var(--i) - 1) * 5deg));
-  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
-  animation: folder-peek 5s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 70ms);
-}
-.folder-front {
-  position: absolute;
-  inset: 2.1rem 0 0 0;
   border-radius: 0.6rem;
-  background: linear-gradient(135deg, #e830c8cc, #7090e0cc 55%, #20d0e0cc);
-  border: 1px solid hsl(var(--border));
-  transform-origin: bottom center;
-  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: hsl(var(--background) / 0.88);
+  box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.3);
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.folder-tile:hover .folder-front,
-.folder-tile:focus-visible .folder-front {
-  transform: perspective(300px) rotateX(-22deg);
-}
-.folder-tile:hover .folder-icon,
-.folder-tile:focus-visible .folder-icon {
-  transform: translateY(-0.9rem) rotate(calc((var(--i) - 1) * 8deg));
+.folder-tile:hover .ios-folder,
+.folder-tile:focus-visible .ios-folder {
+  transform: scale(1.1);
   animation: none;
 }
-@keyframes folder-nudge {
-  0%, 82%, 100% { transform: translateY(0) rotate(0); }
-  88% { transform: translateY(-4px) rotate(-3deg); }
-  94% { transform: translateY(-2px) rotate(3deg); }
+.folder-tile:hover .ios-mini,
+.folder-tile:focus-visible .ios-mini {
+  transform: scale(1.08);
 }
-@keyframes folder-peek {
-  0%, 82%, 100% { transform: translateY(0) rotate(calc((var(--i) - 1) * 5deg)); }
-  90% { transform: translateY(-0.6rem) rotate(calc((var(--i) - 1) * 8deg)); }
+@keyframes ios-jiggle {
+  0%, 80%, 100% { transform: rotate(0) scale(1); }
+  84% { transform: rotate(-3deg) scale(1.04); }
+  88% { transform: rotate(3deg) scale(1.04); }
+  92% { transform: rotate(-2deg) scale(1.02); }
+  96% { transform: rotate(2deg) scale(1.02); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .folder, .folder-icon { animation: none; }
+  .ios-folder { animation: none; }
 }

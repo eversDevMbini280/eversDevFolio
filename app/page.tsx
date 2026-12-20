@@ -52,9 +52,10 @@ export default function Portfolio() {
         {/* ---------------------------------------------------------- */}
         {/* Accueil                                                     */}
         {/* ---------------------------------------------------------- */}
-        <section id="home" className="relative scroll-mt-16 overflow-hidden px-5 pb-20 pt-16 sm:px-8 md:pt-24">
-          <Glows variant="a" />
-
+        {/* Accueil + À propos partagent le même fond coloré, sans coupure entre les deux */}
+        <div className="relative overflow-hidden">
+          <Glows variant="tall" />
+          <section id="home" className="relative scroll-mt-16 overflow-hidden px-5 pb-20 pt-16 sm:px-8 md:pt-24">
           <div className="mx-auto max-w-4xl text-center">
             <div className="anim-fade-up mx-auto mb-8 h-28 w-28 rounded-full p-[3px] brand-gradient shadow-soft">
               <Image
@@ -158,8 +159,7 @@ export default function Portfolio() {
         {/* ---------------------------------------------------------- */}
         {/* À propos                                                    */}
         {/* ---------------------------------------------------------- */}
-        <section id="about" className="relative scroll-mt-16 overflow-hidden px-5 py-24 sm:px-8">
-          <Glows variant="b" />
+        <section id="about" className="scroll-mt-16 px-5 py-24 sm:px-8">
           <div className="mx-auto max-w-3xl">
             <SectionTitle>À Propos de Moi</SectionTitle>
             <Reveal className="space-y-6 text-lg leading-relaxed text-muted-foreground">
@@ -195,6 +195,7 @@ export default function Portfolio() {
             </Reveal>
           </div>
         </section>
+        </div>
 
         {/* ---------------------------------------------------------- */}
         {/* Compétences                                                 */}
