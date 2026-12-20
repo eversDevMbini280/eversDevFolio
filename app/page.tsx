@@ -428,7 +428,7 @@ export default function Portfolio() {
                   <Link
                     href={item.href}
                     target={item.external ? "_blank" : undefined}
-                    className="group card-tint flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/30"
+                    className="group flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/30"
                   >
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-secondary text-muted-foreground transition-colors duration-300 group-hover:brand-gradient group-hover:text-white">
                       <item.icon className="h-5 w-5" />
