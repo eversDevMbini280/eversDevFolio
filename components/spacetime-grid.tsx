@@ -72,7 +72,7 @@ export function SpacetimeGrid() {
             const k = (2 * Math.PI) / wv.l
             const ux = Math.cos(wv.a)
             const uy = Math.sin(wv.a)
-            const phase = k * (x * ux + y * uy) - t * wv.s * 3
+            const phase = k * (x * ux + y * uy) - t * wv.s * 1.1
             hh += wv.amp * Math.sin(phase)
             // glissement horizontal : les nœuds se rapprochent sur les crêtes
             const g = wv.amp * Math.cos(phase) * 9
