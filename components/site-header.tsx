@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { FileText, Github, Lock, Menu, X } from "lucide-react"
+import { FileText, Lock, Menu, X } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 import {
   DropdownMenu,
@@ -56,17 +56,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         {/* Marque */}
-        <Link href="/" className="group flex items-center gap-2.5" aria-label="MUPUNU InformatiX, accueil">
-          <Image
-            src="/mupunu-mark.png"
-            alt="Logo MUPUNU InformatiX"
-            width={32}
-            height={32}
-            className="h-8 w-8 rounded-lg object-cover transition-transform duration-500 group-hover:rotate-[8deg]"
-          />
-          <span className="text-[1.05rem] leading-none tracking-tight">
-            MUPUNU<span className="brand-text">InformatiX</span>
-          </span>
+        <Link href="/" className="text-sm font-medium tracking-tight" aria-label="Accueil">
+          Evers Dev MBINI
         </Link>
 
         {/* Navigation centrale */}
@@ -93,16 +84,9 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        {/* Actions à droite : GitHub, thème, profil */}
+        {/* Actions à droite : thème, profil */}
         <div className="flex items-center gap-1.5">
-          <Link
-            href="https://github.com/eversDevMbini280"
-            target="_blank"
-            aria-label="GitHub"
-            className="hidden h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground sm:inline-flex"
-          >
-            <Github className="h-[18px] w-[18px]" />
-          </Link>
+          
           <ThemeToggle />
 
           <DropdownMenu>

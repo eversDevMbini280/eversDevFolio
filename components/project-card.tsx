@@ -40,7 +40,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
 
         <div className="flex flex-1 flex-col px-6 pb-6 pt-4">
           <div className="flex items-start justify-between gap-4">
-            <h3 className="text-2xl leading-snug tracking-tight">{project.name}</h3>
+            <h3 className="text-2xl leading-snug tracking-tight" style={{ color: project.color.solid }}>{project.name}</h3>
             <span className="relative mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 group-hover:border-transparent group-hover:text-white">
               <span
                 aria-hidden

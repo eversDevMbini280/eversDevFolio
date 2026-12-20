@@ -135,7 +135,7 @@ export default function Portfolio() {
             <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
               <div className="flex items-center justify-between border-b border-border px-6 py-3.5 text-[0.95rem]">
                 <span>Profil</span>
-                <span className="brand-text text-sm">MUPUNU InformatiX</span>
+                <span className="text-sm">MUPUNU InformatiX</span>
               </div>
               <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 {[
@@ -153,21 +153,18 @@ export default function Portfolio() {
               </div>
             </div>
 
-            {/* Ligne arc-en-ciel : un segment par projet, à la couleur du projet */}
-            <div className="mx-auto mt-8 max-w-md">
-              <div className="flex gap-1.5">
-                {projects.map((project, index) => (
-                  <div
-                    key={project.slug}
-                    className="grade-bar flex-1"
-                    style={{
-                      backgroundImage: projectGradient(project),
-                      transitionDelay: `${400 + index * 140}ms`,
-                    }}
-                  />
-                ))}
-              </div>
-              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm">
+            {/* Ligne arc-en-ciel unique : la couleur sous chaque nom est celle du projet */}
+            <div className="mx-auto mt-8 max-w-xl">
+              <div
+                className="grade-bar"
+                style={{
+                  backgroundImage: `linear-gradient(90deg, ${projects
+                    .map((project, i) => `${project.color.solid} ${(((i + 0.5) / projects.length) * 100).toFixed(1)}%`)
+                    .join(", ")})`,
+                  transitionDelay: "400ms",
+                }}
+              />
+              <div className="mt-3 grid grid-cols-4 text-center text-xs sm:text-sm">
                 {projects.map((project) => (
                   <a
                     key={project.slug}
