@@ -23,7 +23,7 @@ import {
   siVercel,
   type SimpleIcon,
 } from "simple-icons"
-import { KeyRound } from "lucide-react"
+import { KeyRound, ScrollText } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /** Vrais logos (Simple Icons). Les marques presque noires prennent la couleur du texte pour rester visibles en mode sombre. */
@@ -86,6 +86,7 @@ export const brandLabels: Record<string, string> = {
   gemini: "Gemini",
   codex: "Codex",
   qwen: "Qwen",
+  prompt: "Prompt engineering",
 }
 
 export function BrandIcon({ name, className = "h-6 w-6" }: { name: string; className?: string }) {
@@ -113,6 +114,9 @@ export function BrandIcon({ name, className = "h-6 w-6" }: { name: string; class
   }
   if (name === "oauth") {
     return <KeyRound aria-label={label} className={cn(className, "text-[#EB5424]")} />
+  }
+  if (name === "prompt") {
+    return <ScrollText aria-label={label} className={cn(className, "text-[#b060d0]")} />
   }
   if (name === "canva") {
     return (

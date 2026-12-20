@@ -13,6 +13,7 @@ import { ProjectsSection } from "@/components/projects-section"
 import { Reveal } from "@/components/reveal"
 import { SiteHeader } from "@/components/site-header"
 import { Typewriter } from "@/components/typewriter"
+import { DesignGallery } from "@/components/design-gallery"
 import { FolderTile } from "@/components/folder-tile"
 import { Glows } from "@/components/glows"
 import { SingleTile } from "@/components/skill-cards"
@@ -254,11 +255,24 @@ export default function Portfolio() {
               </p>
               <h3 className="mb-6 text-2xl tracking-tight">Compétences IA</h3>
               <TileGrid>
+                <SingleTile logo="prompt" />
+              </TileGrid>
+              <h4 className="mb-6 mt-16 text-2xl tracking-tight">Technologies et outils utilisés</h4>
+              <TileGrid>
                 <SingleTile logo="claude" />
                 <SingleTile logo="gemini" />
                 <SingleTile logo="codex" />
                 <SingleTile logo="qwen" />
               </TileGrid>
+            </Reveal>
+
+            {/* ---------------- Design ---------------- */}
+            <Reveal className="mt-24">
+              <p className="mb-10 text-center text-lg text-muted-foreground">
+                J&apos;ai aussi un intérêt particulier pour le design, la beauté et le visuel. C&apos;est ce qui m&apos;a permis de développer des compétences en graphic design:
+              </p>
+              <h3 className="mb-6 text-2xl tracking-tight">Graphic Design</h3>
+              <DesignGallery />
             </Reveal>
           </div>
         </section>
