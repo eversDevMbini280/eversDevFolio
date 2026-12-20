@@ -12,7 +12,9 @@ import {
 import { ProjectsSection } from "@/components/projects-section"
 import { Reveal } from "@/components/reveal"
 import { SiteHeader } from "@/components/site-header"
-import { SkillCard, TechCard, TechGroup } from "@/components/skill-cards"
+import { FolderTile } from "@/components/folder-tile"
+import { Glows } from "@/components/glows"
+import { SingleTile } from "@/components/skill-cards"
 import { projectGradient, projects } from "@/lib/projects"
 
 /* ------------------------------------------------------------------ */
@@ -25,6 +27,15 @@ function SectionTitle({ children, sub }: { children: React.ReactNode; sub?: stri
       <h2 className="text-balance text-4xl tracking-tight md:text-5xl">{children}</h2>
       {sub && <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">{sub}</p>}
     </Reveal>
+  )
+}
+
+/** Grille de tuiles centrée : les lignes incomplètes restent équilibrées. */
+function TileGrid({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex flex-wrap justify-center gap-4 [&>*]:w-full sm:[&>*]:w-[calc(50%-0.5rem)] lg:[&>*]:w-[calc(33.333%-0.67rem)]">
+      {children}
+    </div>
   )
 }
 
@@ -42,11 +53,7 @@ export default function Portfolio() {
         {/* Accueil                                                     */}
         {/* ---------------------------------------------------------- */}
         <section id="home" className="relative scroll-mt-16 overflow-hidden px-5 pb-20 pt-16 sm:px-8 md:pt-24">
-          {/* halos de couleur, très doux, aux teintes du logo */}
-          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-            <div className="anim-glow absolute -top-24 left-1/2 h-72 w-[42rem] -translate-x-[70%] rounded-full bg-[hsl(var(--brand-from))] opacity-[0.10] blur-3xl dark:opacity-[0.14]" />
-            <div className="anim-glow absolute -top-16 left-1/2 h-72 w-[38rem] -translate-x-[10%] rounded-full bg-[hsl(var(--brand-to))] opacity-[0.10] blur-3xl [animation-delay:-6s] dark:opacity-[0.12]" />
-          </div>
+          <Glows variant="a" />
 
           <div className="mx-auto max-w-4xl text-center">
             <div className="anim-fade-up mx-auto mb-8 h-28 w-28 rounded-full p-[3px] brand-gradient shadow-soft">
@@ -151,7 +158,8 @@ export default function Portfolio() {
         {/* ---------------------------------------------------------- */}
         {/* À propos                                                    */}
         {/* ---------------------------------------------------------- */}
-        <section id="about" className="scroll-mt-16 px-5 py-24 sm:px-8">
+        <section id="about" className="relative scroll-mt-16 overflow-hidden px-5 py-24 sm:px-8">
+          <Glows variant="b" />
           <div className="mx-auto max-w-3xl">
             <SectionTitle>À Propos de Moi</SectionTitle>
             <Reveal className="space-y-6 text-lg leading-relaxed text-muted-foreground">
@@ -195,70 +203,54 @@ export default function Portfolio() {
           <div className="mx-auto max-w-5xl">
             <SectionTitle>Compétences &amp; Technologies</SectionTitle>
 
+            {/* ---------------- Backend ---------------- */}
             <Reveal>
               <h3 className="mb-6 text-2xl tracking-tight">Expertise Backend</h3>
-              <div className="mb-14 grid gap-3 md:grid-cols-2">
-                <SkillCard logos={["postgresql", "mysql", "sqlite"]}>Gestion de bases de données avec SQL (PostgreSQL, MySQL, SQLite)</SkillCard>
-                <SkillCard logos={["django", "drf"]}>Création d&apos;APIs RESTful avec Django</SkillCard>
-                <SkillCard logos={["gmail"]}>Intégration de services tiers (Gmail...)</SkillCard>
-                <SkillCard logos={["jwt", "oauth"]}>Gestion de tokens (JWT, OAuth)</SkillCard>
-                <SkillCard logos={["vercel", "render"]}>Déploiement cloud avec Vercel et Render</SkillCard>
-                <SkillCard logos={["git", "github"]}>Contrôle de version et collaboration via Git et GitHub</SkillCard>
-              </div>
+              <TileGrid>
+                <FolderTile title="Gestion de bases de données avec SQL" items={["postgresql", "mysql", "sqlite"]} />
+                <FolderTile title="Création d'APIs RESTful" items={["django", "drf", "fastapi"]} />
+                <SingleTile logo="gmail" title="Intégration de services tiers (Gmail...)" withLevel={false} />
+                <FolderTile title="Gestion de tokens (JWT, OAuth)" items={["jwt", "oauth"]} />
+                <FolderTile title="Déploiement cloud et hébergement" items={["vercel", "render", "neon"]} description="Vercel et Render pour déployer, Neon pour héberger les bases de données." />
+                <FolderTile title="Contrôle de version et collaboration" items={["git", "github", "gitlab"]} />
+              </TileGrid>
             </Reveal>
 
-            <Reveal>
+            <Reveal className="mt-16">
               <h4 className="mb-6 text-2xl tracking-tight">Technologies Utilisées</h4>
-              <TechGroup title="Langages">
-                <TechCard logo="python" level="Intermédiaire" />
-              </TechGroup>
-              <TechGroup title="Frameworks">
-                <TechCard logo="django" level="Intermédiaire" />
-                <TechCard logo="drf" level="Intermédiaire" />
-              </TechGroup>
-              <TechGroup title="Bases de Données">
-                <TechCard logo="postgresql" level="Intermédiaire" />
-                <TechCard logo="mysql" level="Intermédiaire" />
-                <TechCard logo="sqlite" level="Intermédiaire" />
-              </TechGroup>
-              <TechGroup title="Contrôle de Version">
-                <TechCard logo="git" level="Intermédiaire" />
-                <TechCard logo="github" level="Intermédiaire" />
-              </TechGroup>
-              <TechGroup title="Déploiement">
-                <TechCard logo="vercel" level="Débutant" />
-                <TechCard logo="render" level="Intermédiaire" />
-              </TechGroup>
+              <TileGrid>
+                <SingleTile logo="python" title="Langage : Python" />
+                <FolderTile title="Frameworks" items={["django", "drf", "fastapi"]} />
+                <FolderTile title="Bases de Données" items={["postgresql", "mysql", "sqlite"]} />
+                <FolderTile title="Contrôle de Version" items={["git", "github", "gitlab"]} />
+                <FolderTile title="Déploiement et hébergement" items={["vercel", "render", "neon"]} />
+              </TileGrid>
             </Reveal>
 
-            <Reveal className="mt-20">
+            {/* ---------------- Frontend ---------------- */}
+            <Reveal className="mt-24">
               <p className="mb-10 text-center text-lg text-muted-foreground">
                 En plus des technologies backend, j&apos;ai quelques compétences dans les langages et outils frontend:
               </p>
               <h3 className="mb-6 text-2xl tracking-tight">Compétences Frontend</h3>
-              <div className="mb-10 grid gap-3 md:grid-cols-2">
-                <SkillCard logos={["html", "css", "nextjs"]}>Création d&apos;interfaces</SkillCard>
-                <SkillCard logos={["figma", "canva", "pinterest"]}>Conception de maquettes</SkillCard>
-                <SkillCard logos={["claude", "gemini", "codex"]}>Maîtrise de l&apos;IA : Claude Code, Gemini, Codex</SkillCard>
-              </div>
-              <h4 className="mb-6 text-2xl tracking-tight">Technologies Utilisées</h4>
-              <TechGroup title="Langages">
-                <TechCard logo="html" level="Intermédiaire" />
-                <TechCard logo="css" level="Intermédiaire" />
-              </TechGroup>
-              <TechGroup title="Framework">
-                <TechCard logo="nextjs" level="Intermédiaire" />
-              </TechGroup>
-              <TechGroup title="Outils de Design">
-                <TechCard logo="figma" level="Débutant" />
-                <TechCard logo="canva" level="Débutant" />
-                <TechCard logo="pinterest" level="Débutant" />
-              </TechGroup>
-              <TechGroup title="Outils d'IA">
-                <TechCard logo="claude" level="Intermédiaire" />
-                <TechCard logo="gemini" level="Intermédiaire" />
-                <TechCard logo="codex" level="Intermédiaire" />
-              </TechGroup>
+              <TileGrid>
+                <FolderTile title="Création d'interfaces" items={["html", "css", "nextjs"]} />
+                <FolderTile title="Conception de maquettes" items={["figma", "canva", "pinterest"]} />
+              </TileGrid>
+              <h4 className="mb-6 mt-16 text-2xl tracking-tight">Technologies Utilisées</h4>
+              <TileGrid>
+                <FolderTile title="Langages" items={["html", "css"]} />
+                <SingleTile logo="nextjs" title="Framework : Next.js" />
+                <FolderTile title="Outils de Design" items={["figma", "canva", "pinterest"]} />
+              </TileGrid>
+            </Reveal>
+
+            {/* ---------------- IA (compétence à part) ---------------- */}
+            <Reveal className="mt-24">
+              <h3 className="mb-6 text-2xl tracking-tight">Maîtrise de l&apos;IA</h3>
+              <TileGrid>
+                <FolderTile title="Outils d'IA : Claude Code, Gemini, Codex" items={["claude", "gemini", "codex"]} description="Les outils d'IA que j'utilise pour développer." />
+              </TileGrid>
             </Reveal>
           </div>
         </section>
@@ -266,7 +258,8 @@ export default function Portfolio() {
         {/* ---------------------------------------------------------- */}
         {/* Projets                                                     */}
         {/* ---------------------------------------------------------- */}
-        <section id="projects" className="scroll-mt-16 px-5 py-24 sm:px-8">
+        <section id="projects" className="relative scroll-mt-16 overflow-hidden px-5 py-24 sm:px-8">
+          <Glows variant="a" />
           <div className="mx-auto max-w-7xl">
             <SectionTitle>Projets</SectionTitle>
             <ProjectsSection />
@@ -390,7 +383,8 @@ export default function Portfolio() {
         {/* ---------------------------------------------------------- */}
         {/* Contact                                                     */}
         {/* ---------------------------------------------------------- */}
-        <section id="contact" className="scroll-mt-16 px-5 py-24 sm:px-8">
+        <section id="contact" className="relative scroll-mt-16 overflow-hidden px-5 py-24 sm:px-8">
+          <Glows variant="b" />
           <div className="mx-auto max-w-4xl text-center">
             <Reveal>
               <h2 className="mb-6 text-4xl tracking-tight md:text-5xl">Travaillons Ensemble</h2>

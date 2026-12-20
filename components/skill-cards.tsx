@@ -1,53 +1,86 @@
 import { BrandIcon, brandLabels } from "@/components/brand-icon"
-
-/** Carte de compétence : logos réels à gauche, texte à droite. */
-export function SkillCard({ logos, children }: { logos: string[]; children: React.ReactNode }) {
-  return (
-    <div className="flex items-center gap-4 rounded-xl border border-border bg-card px-4 py-3.5 transition-colors duration-300 hover:border-foreground/30">
-      <div className="flex shrink-0 items-center gap-2.5">
-        {logos.map((logo) => (
-          <BrandIcon key={logo} name={logo} className="h-7 w-7 text-foreground" />
-        ))}
-      </div>
-      <span className="text-[0.98rem]">{children}</span>
-    </div>
-  )
-}
+import { cn } from "@/lib/utils"
 
 export type Level = "Débutant" | "Intermédiaire" | "Avancé"
 const LEVEL_WIDTH: Record<Level, number> = { Débutant: 35, Intermédiaire: 65, Avancé: 100 }
 
-/** Carte technologie : logo + nom à gauche, niveau à droite, barre de progression rouge → vert. */
-export function TechCard({ logo, level }: { logo: string; level: Level }) {
+/** Niveau de chaque technologie (à ajuster). */
+export const LEVELS: Record<string, Level> = {
+  python: "Intermédiaire",
+  django: "Intermédiaire",
+  drf: "Intermédiaire",
+  fastapi: "Débutant",
+  postgresql: "Intermédiaire",
+  mysql: "Intermédiaire",
+  sqlite: "Intermédiaire",
+  git: "Intermédiaire",
+  github: "Intermédiaire",
+  gitlab: "Intermédiaire",
+  vercel: "Débutant",
+  render: "Intermédiaire",
+  neon: "Intermédiaire",
+  gmail: "Intermédiaire",
+  jwt: "Intermédiaire",
+  oauth: "Débutant",
+  html: "Intermédiaire",
+  css: "Intermédiaire",
+  nextjs: "Intermédiaire",
+  figma: "Débutant",
+  canva: "Débutant",
+  pinterest: "Débutant",
+  claude: "Intermédiaire",
+  gemini: "Intermédiaire",
+  codex: "Intermédiaire",
+}
+
+/** Barre de progression rouge → vert. */
+function LevelBar({ level, instant }: { level: Level; instant?: boolean }) {
+  const width = LEVEL_WIDTH[level]
   return (
-    <div className="rounded-xl border border-border bg-card px-4 py-3.5 transition-colors duration-300 hover:border-foreground/30">
+    <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-secondary">
+      <div className={cn("grade-bar h-full", instant && "is-visible")} style={{ width: `${width}%`, transitionDelay: "300ms" }}>
+        <div
+          className="h-full rounded-full"
+          style={{
+            width: `${(100 / width) * 100}%`,
+            backgroundImage: "linear-gradient(90deg,#ef4444 0%,#f97316 20%,#eab308 40%,#22c55e 65%)",
+          }}
+        />
+      </div>
+    </div>
+  )
+}
+
+/** Technologie : logo + nom à gauche, niveau à droite, barre de progression. */
+export function TechCard({ logo, level, instant, className }: { logo: string; level?: Level; instant?: boolean; className?: string }) {
+  const lv = level ?? LEVELS[logo] ?? "Intermédiaire"
+  return (
+    <div className={cn("rounded-xl border border-border bg-card px-4 py-3.5", className)}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <BrandIcon name={logo} className="h-6 w-6 text-foreground" />
           <span className="font-pixel text-[0.95rem]">{brandLabels[logo] ?? logo}</span>
         </div>
-        <span className="text-sm text-muted-foreground">{level}</span>
+        <span className="text-sm text-muted-foreground">{lv}</span>
       </div>
-      <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-secondary">
-        <div className="grade-bar h-full" style={{ width: `${LEVEL_WIDTH[level]}%`, transitionDelay: "300ms" }}>
-          <div
-            className="h-full rounded-full"
-            style={{
-              width: `${(100 / LEVEL_WIDTH[level]) * 100}%`,
-              backgroundImage: "linear-gradient(90deg,#ef4444 0%,#f97316 20%,#eab308 40%,#22c55e 65%)",
-            }}
-          />
-        </div>
-      </div>
+      <LevelBar level={lv} instant={instant} />
     </div>
   )
 }
 
-export function TechGroup({ title, children }: { title: string; children: React.ReactNode }) {
+/** Tuile pour un élément seul (pas de dossier). */
+export function SingleTile({ logo, title, withLevel = true }: { logo: string; title?: string; withLevel?: boolean }) {
+  const lv = LEVELS[logo] ?? "Intermédiaire"
   return (
-    <div className="mb-8 last:mb-0">
-      <h5 className="font-pixel mb-3 text-left text-lg text-muted-foreground">{title}</h5>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{children}</div>
+    <div className="flex min-h-[13rem] flex-col items-center justify-center rounded-2xl border border-border bg-card px-5 py-6 text-center shadow-soft">
+      <BrandIcon name={logo} className="h-14 w-14 text-foreground" />
+      <p className="mt-4 font-pixel text-base">{title ?? brandLabels[logo]}</p>
+      {withLevel && (
+        <div className="mt-3 w-full max-w-[12rem]">
+          <p className="text-xs text-muted-foreground">{lv}</p>
+          <LevelBar level={lv} />
+        </div>
+      )}
     </div>
   )
 }

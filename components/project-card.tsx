@@ -24,19 +24,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
             className="object-cover opacity-95 transition-all duration-700 group-hover:scale-[1.045] group-hover:opacity-100"
           />
-          {/* bouton « Visiter » : apparaît au survol */}
-          <div className="absolute inset-x-0 bottom-0 z-20 flex justify-center bg-gradient-to-t from-black/60 to-transparent p-4 opacity-100 transition-opacity duration-300 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100">
-            <a
-              href={project.link.href}
-              target="_blank"
-              rel="noreferrer"
-              className="font-pixel rounded-full px-5 py-2 text-sm text-white shadow-lg transition-transform duration-300 hover:scale-[1.05]"
-              style={{ backgroundImage: projectGradient(project) }}
-            >
-              Visiter
-            </a>
-          </div>
-        </div>
+                  </div>
 
         {/* barre dégradée propre au projet */}
         <div className="px-5 pt-4">
@@ -59,7 +47,19 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
 
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
 
-          <ul className="mt-4 flex flex-wrap gap-1.5">
+          <div className="mt-4 flex flex-wrap items-center gap-1.5">
+            <a
+              href={project.link.href}
+              target="_blank"
+              rel="noreferrer"
+              className="font-pixel relative z-20 rounded-full px-3 py-0.5 text-xs text-white transition-transform duration-300 hover:scale-105"
+              style={{ backgroundImage: projectGradient(project) }}
+            >
+              Visiter
+            </a>
+          </div>
+
+          <ul className="mt-2 flex flex-wrap gap-1.5">
             {project.techs.map((tech) => (
               <li
                 key={tech}

@@ -221,3 +221,86 @@
     animation: none;
   }
 }
+
+
+/* ---- Dossier animé (compétences) ---- */
+.folder {
+  position: relative;
+  display: block;
+  width: 7.5rem;
+  height: 5.5rem;
+  animation: folder-nudge 5s ease-in-out infinite;
+}
+.folder-back {
+  position: absolute;
+  inset: 0.6rem 0 0 0;
+  border-radius: 0.6rem;
+  background: linear-gradient(135deg, #e830c838, #20d0e038);
+  border: 1px solid hsl(var(--border));
+}
+.folder-back::before {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: -0.55rem;
+  width: 2.6rem;
+  height: 0.7rem;
+  border-radius: 0.4rem 0.4rem 0 0;
+  background: linear-gradient(135deg, #e830c860, #b060d060);
+  border: 1px solid hsl(var(--border));
+  border-bottom: 0;
+}
+.folder-icons {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2.7rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.15rem;
+}
+.folder-icon {
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: hsl(var(--background));
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.3);
+  transform: translateY(0) rotate(calc((var(--i) - 1) * 5deg));
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: folder-peek 5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 70ms);
+}
+.folder-front {
+  position: absolute;
+  inset: 2.1rem 0 0 0;
+  border-radius: 0.6rem;
+  background: linear-gradient(135deg, #e830c8cc, #7090e0cc 55%, #20d0e0cc);
+  border: 1px solid hsl(var(--border));
+  transform-origin: bottom center;
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.folder-tile:hover .folder-front,
+.folder-tile:focus-visible .folder-front {
+  transform: perspective(300px) rotateX(-22deg);
+}
+.folder-tile:hover .folder-icon,
+.folder-tile:focus-visible .folder-icon {
+  transform: translateY(-0.9rem) rotate(calc((var(--i) - 1) * 8deg));
+  animation: none;
+}
+@keyframes folder-nudge {
+  0%, 82%, 100% { transform: translateY(0) rotate(0); }
+  88% { transform: translateY(-4px) rotate(-3deg); }
+  94% { transform: translateY(-2px) rotate(3deg); }
+}
+@keyframes folder-peek {
+  0%, 82%, 100% { transform: translateY(0) rotate(calc((var(--i) - 1) * 5deg)); }
+  90% { transform: translateY(-0.6rem) rotate(calc((var(--i) - 1) * 8deg)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folder, .folder-icon { animation: none; }
+}

@@ -76,7 +76,7 @@ export function SiteHeader() {
               {item.label}
               <span
                 className={cn(
-                  "absolute inset-x-0 bottom-3 h-px origin-center bg-foreground transition-transform duration-300",
+                  "brand-gradient absolute inset-x-0 bottom-3 h-0.5 origin-center rounded-full transition-transform duration-300",
                   active === item.id ? "scale-x-100" : "scale-x-0"
                 )}
               />
