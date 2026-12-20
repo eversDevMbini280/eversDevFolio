@@ -112,11 +112,11 @@ export function SiteHeader() {
             >
               <span className="relative block h-9 w-9 overflow-hidden rounded-full p-[2px] brand-gradient">
                 <Image
-                  src="/everdev-avatar.jpg"
-                  alt="Evers Darrell MBINI"
+                  src="/mupunu-mark.png"
+                  alt="MUPUNU InformatiX"
                   width={72}
                   height={72}
-                  className="h-full w-full rounded-full border-2 border-background object-cover object-top"
+                  className="h-full w-full rounded-full border-2 border-background bg-black object-cover"
                 />
               </span>
             </DropdownMenuTrigger>

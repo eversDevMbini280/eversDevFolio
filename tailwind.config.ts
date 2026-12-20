@@ -21,18 +21,20 @@ const config: Config = {
     extend: {
       fontFamily: {
         serif: [
-          '"Source Serif 4 Variable"',
-          "Charter",
-          "Georgia",
-          "Times New Roman",
-          "serif",
+          '"Inter Variable"',
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "sans-serif",
         ],
         sans: [
-          '"Source Serif 4 Variable"',
-          "Charter",
-          "Georgia",
-          "Times New Roman",
-          "serif",
+          '"Inter Variable"',
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "sans-serif",
         ],
       },
       colors: {
