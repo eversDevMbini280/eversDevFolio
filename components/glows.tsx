@@ -25,14 +25,14 @@ const SPOTS: Record<string, { c: string; cls: string; delay: string }[]> = {
 export function Glows({ variant = "a" }: { variant?: "a" | "b" | "tall" }) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <SpacetimeGrid />
       {SPOTS[variant].map((spot, i) => (
-        <div key={i} className={`anim-glow absolute ${spot.cls}`} style={{ animationDelay: spot.delay }}>
-          <div
-            className="absolute inset-0 rounded-full opacity-[0.10] blur-3xl dark:opacity-[0.16]"
-            style={{ backgroundColor: spot.c }}
-          />
-          <SpacetimeGrid seed={i + 1} />
-        </div>
+        <div
+          key={i}
+          data-glow
+          className={`anim-glow absolute rounded-full opacity-[0.10] blur-3xl dark:opacity-[0.16] ${spot.cls}`}
+          style={{ backgroundColor: spot.c, animationDelay: spot.delay }}
+        />
       ))}
     </div>
   )
