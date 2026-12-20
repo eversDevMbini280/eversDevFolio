@@ -22,6 +22,7 @@ export const LEVELS: Record<string, Level> = {
   gmail: "Intermédiaire",
   jwt: "Intermédiaire",
   oauth: "Débutant",
+  session: "Intermédiaire",
   html: "Intermédiaire",
   css: "Intermédiaire",
   nextjs: "Intermédiaire",

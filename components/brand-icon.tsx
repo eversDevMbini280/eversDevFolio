@@ -23,7 +23,7 @@ import {
   siVercel,
   type SimpleIcon,
 } from "simple-icons"
-import { KeyRound, ScrollText } from "lucide-react"
+import { KeyRound, ScrollText, UserCheck } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /** Vrais logos (Simple Icons). Les marques presque noires prennent la couleur du texte pour rester visibles en mode sombre. */
@@ -76,6 +76,7 @@ export const brandLabels: Record<string, string> = {
   neon: "Neon",
   jwt: "JWT",
   oauth: "OAuth",
+  session: "Sessions",
   html: "HTML",
   css: "CSS",
   nextjs: "Next.js",
@@ -114,6 +115,9 @@ export function BrandIcon({ name, className = "h-6 w-6" }: { name: string; class
   }
   if (name === "oauth") {
     return <KeyRound aria-label={label} className={cn(className, "text-[#EB5424]")} />
+  }
+  if (name === "session") {
+    return <UserCheck aria-label={label} className={cn(className, "text-[#3b9ae1]")} />
   }
   if (name === "prompt") {
     return <ScrollText aria-label={label} className={cn(className, "text-[#b060d0]")} />

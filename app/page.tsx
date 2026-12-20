@@ -214,7 +214,7 @@ export default function Portfolio() {
                 <FolderTile title="Gestion de bases de données avec SQL" items={["postgresql", "mysql", "sqlite"]} />
                 <FolderTile title="Création d'APIs RESTful" items={["django", "drf", "fastapi"]} />
                 <SingleTile logo="gmail" title="Intégration de services tiers (Gmail...)" withLevel={false} />
-                <FolderTile title="Gestion de tokens (JWT, OAuth)" items={["jwt", "oauth"]} />
+                <FolderTile title="Gestion de tokens et sessions (JWT, OAuth, session)" items={["jwt", "oauth", "session"]} />
                 <FolderTile title="Déploiement cloud et hébergement" items={["vercel", "render", "neon"]} description="Vercel et Render pour déployer, Neon pour héberger les bases de données." />
                 <FolderTile title="Contrôle de version et collaboration" items={["git", "github", "gitlab"]} />
               </TileGrid>
