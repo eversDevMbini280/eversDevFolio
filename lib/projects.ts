@@ -214,7 +214,7 @@ export const projects: Project[] = [
       { label: "E-mails", value: "Resend" },
       { label: "Déploiement", value: "Render : un service pour l'API, un pour le site et un pour le portail d'administration" },
     ],
-    color: { from: "#3a4fd8", to: "#ffc400", solid: "#ffc400", rainbow: "#ffc400" },
+    color: { from: "#5b7cff", to: "#1f2f9c", solid: "#4a68f0", rainbow: "#e5262b" },
   },
 ]
 
