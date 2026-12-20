@@ -35,7 +35,7 @@ export const projects: Project[] = [
       label: "Voir sur GitHub",
       kind: "github",
     },
-    color: { from: "#2563eb", to: "#06b6d4", solid: "#3b82f6" },
+    color: { from: "#22c55e", to: "#a3e635", solid: "#62d64a" },
   },
   {
     slug: "gestploided",
@@ -50,7 +50,7 @@ export const projects: Project[] = [
       label: "Visiter la plateforme",
       kind: "render",
     },
-    color: { from: "#7c3aed", to: "#e11d9c", solid: "#a855f7" },
+    color: { from: "#a3e635", to: "#f59e0b", solid: "#ccc220" },
   },
   {
     slug: "icefripshop",
@@ -65,7 +65,7 @@ export const projects: Project[] = [
       label: "Visiter la boutique",
       kind: "render",
     },
-    color: { from: "#059669", to: "#84cc16", solid: "#10b981" },
+    color: { from: "#f59e0b", to: "#f76b1e", solid: "#f88312" },
   },
   {
     slug: "gabon-culture-urbaine",
@@ -80,7 +80,7 @@ export const projects: Project[] = [
       label: "Visiter la plateforme",
       kind: "railway",
     },
-    color: { from: "#f59e0b", to: "#ef4444", solid: "#f97316" },
+    color: { from: "#f76b1e", to: "#ef4444", solid: "#f35831" },
   },
 ]
 

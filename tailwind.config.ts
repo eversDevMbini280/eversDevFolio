@@ -28,6 +28,13 @@ const config: Config = {
           "Segoe UI",
           "sans-serif",
         ],
+        pixel: [
+          '"Geist Pixel"',
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "monospace",
+        ],
         sans: [
           '"Inter Variable"',
           "ui-sans-serif",

@@ -26,7 +26,7 @@ export function ProjectsSection() {
             onClick={() => setFilter(tech)}
             aria-pressed={filter === tech}
             className={cn(
-              "rounded-full border px-3.5 py-1.5 text-sm transition-all duration-300",
+              "font-pixel rounded-full border px-3.5 py-1.5 text-sm transition-all duration-300",
               filter === tech
                 ? "border-foreground bg-foreground text-background"
                 : "border-border bg-secondary text-secondary-foreground hover:border-foreground/40"

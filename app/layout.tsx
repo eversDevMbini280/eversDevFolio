@@ -1,6 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import "@fontsource-variable/inter"
+import "@fontsource/geist-pixel"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 

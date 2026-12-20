@@ -59,7 +59,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             {project.techs.map((tech) => (
               <li
                 key={tech}
-                className="rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground"
+                className="font-pixel rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground"
               >
                 {tech}
               </li>

@@ -71,7 +71,7 @@ export default function ProjectPage({ params }: Props) {
               {project.techs.map((tech, i) => (
                 <li
                   key={tech}
-                  className="anim-chip-pop rounded-full border border-border bg-secondary px-3.5 py-1.5 text-sm text-secondary-foreground"
+                  className="anim-chip-pop font-pixel rounded-full border border-border bg-secondary px-3.5 py-1.5 text-sm text-secondary-foreground"
                   style={delay(420 + i * 90)}
                 >
                   {tech}
@@ -108,7 +108,7 @@ export default function ProjectPage({ params }: Props) {
                 href={project.link.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group mt-10 inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-base text-white shadow-lg transition-transform duration-300 hover:scale-[1.03]"
+                className="font-pixel group mt-10 inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-base text-white shadow-lg transition-transform duration-300 hover:scale-[1.03]"
                 style={{ backgroundImage: gradient, boxShadow: `0 14px 34px -12px ${project.color.solid}aa` }}
               >
                 <span className="inline-flex rounded-full bg-white/90 p-0.5 text-black">

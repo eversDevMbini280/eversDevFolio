@@ -56,8 +56,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         {/* Marque */}
-        <Link href="/" className="text-sm font-medium tracking-tight" aria-label="Accueil">
-          Evers Dev MBINI
+        <Link href="/" className="font-pixel text-sm tracking-tight" aria-label="Accueil">
+          Evers <span className="brand-text">Dev</span> MBINI
         </Link>
 
         {/* Navigation centrale */}
@@ -67,7 +67,7 @@ export function SiteHeader() {
               key={item.id}
               href={href(item.id)}
               className={cn(
-                "relative py-5 text-[0.95rem] transition-colors",
+                "font-pixel relative py-5 text-[0.95rem] transition-colors",
                 active === item.id
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground"

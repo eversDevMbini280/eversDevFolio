@@ -22,7 +22,7 @@ import { projectGradient, projects } from "@/lib/projects"
 
 function Chip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-block rounded-full border border-border bg-secondary px-3.5 py-1.5 text-sm text-secondary-foreground">
+    <span className="font-pixel inline-block rounded-full border border-border bg-secondary px-3.5 py-1.5 text-sm text-secondary-foreground">
       {children}
     </span>
   )
@@ -116,14 +116,14 @@ export default function Portfolio() {
             >
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3 text-base text-background transition-transform duration-300 hover:scale-[1.03]"
+                className="font-pixel group inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3 text-base text-background transition-transform duration-300 hover:scale-[1.03]"
               >
                 Voir les Projets
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center rounded-full border border-border bg-background px-7 py-3 text-base transition-colors duration-300 hover:bg-secondary"
+                className="font-pixel inline-flex items-center rounded-full border border-border bg-background px-7 py-3 text-base transition-colors duration-300 hover:bg-secondary"
               >
                 Me Contacter
               </a>
@@ -158,9 +158,7 @@ export default function Portfolio() {
               <div
                 className="grade-bar"
                 style={{
-                  backgroundImage: `linear-gradient(90deg, ${projects
-                    .map((project, i) => `${project.color.solid} ${(((i + 0.5) / projects.length) * 100).toFixed(1)}%`)
-                    .join(", ")})`,
+                  backgroundImage: "linear-gradient(90deg, #22c55e 0%, #a3e635 25%, #f59e0b 50%, #f76b1e 75%, #ef4444 100%)",
                   transitionDelay: "400ms",
                 }}
               />
@@ -210,7 +208,7 @@ export default function Portfolio() {
                   href="/cv-evers-darrell-mbini.pdf"
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-2.5 text-sm text-background transition-transform duration-300 hover:scale-[1.03]"
+                  className="font-pixel group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-2.5 text-sm text-background transition-transform duration-300 hover:scale-[1.03]"
                 >
                   <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
                   Télécharger mon CV complet
@@ -457,7 +455,7 @@ export default function Portfolio() {
             <Reveal>
               <a
                 href="mailto:eversdevmbini@gmail.com"
-                className="inline-flex items-center rounded-full bg-foreground px-8 py-3 text-lg text-background transition-transform duration-300 hover:scale-[1.03]"
+                className="font-pixel inline-flex items-center rounded-full bg-foreground px-8 py-3 text-lg text-background transition-transform duration-300 hover:scale-[1.03]"
               >
                 Envoyer un Message
               </a>
