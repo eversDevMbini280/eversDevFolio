@@ -94,13 +94,13 @@ export function SiteHeader() {
               aria-label="Profil"
               className="ml-1 rounded-full outline-none ring-offset-background transition-shadow focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
-              <span className="relative block h-9 w-9 overflow-hidden rounded-full p-[2px] brand-gradient">
+              <span className="relative block h-9 w-9 overflow-hidden rounded-full">
                 <Image
                   src="/mupunu-mark.png"
                   alt="MUPUNU InformatiX"
                   width={72}
                   height={72}
-                  className="h-full w-full rounded-full border-2 border-background bg-black object-cover"
+                  className="h-full w-full rounded-full bg-black object-cover"
                 />
               </span>
             </DropdownMenuTrigger>

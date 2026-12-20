@@ -61,7 +61,7 @@ export function DesignGallery() {
         {DESIGNS.map((d) => (
           <figure
             key={d.src}
-            className="break-inside-avoid overflow-hidden rounded-xl border border-border bg-card transition-colors duration-300 hover:border-foreground/30"
+            className="break-inside-avoid card-tint overflow-hidden rounded-xl border border-border bg-card transition-colors duration-300 hover:border-foreground/30"
           >
             <button
               type="button"

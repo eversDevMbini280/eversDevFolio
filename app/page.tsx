@@ -12,6 +12,7 @@ import {
 import { ProjectsSection } from "@/components/projects-section"
 import { Reveal } from "@/components/reveal"
 import { SiteHeader } from "@/components/site-header"
+import { YearsSince } from "@/components/years-since"
 import { Typewriter } from "@/components/typewriter"
 import { DesignGallery } from "@/components/design-gallery"
 import { FolderTile } from "@/components/folder-tile"
@@ -164,9 +165,9 @@ export default function Portfolio() {
         <section id="about" className="scroll-mt-16 px-5 py-24 sm:px-8">
           <div className="mx-auto max-w-3xl">
             <SectionTitle>À Propos de Moi</SectionTitle>
-            <Reveal className="space-y-6 text-lg leading-relaxed text-muted-foreground">
+            <Reveal className="space-y-6 text-lg leading-relaxed text-foreground/85">
               <p>
-                Je suis un développeur backend passionné qui a commencé son parcours il y a un an. Bien que nouveau dans le
+                Je suis un développeur backend passionné qui a commencé son parcours il y a <YearsSince date="2024-11-27" />. Bien que nouveau dans le
                 domaine, j&apos;ai rapidement acquis des bases solides en programmation grâce à la réflexion algorithmique et à
                 la modélisation de bases de données en utilisant MCD/MLD.
                 <br />

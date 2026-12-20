@@ -8,7 +8,7 @@ import { projectGradient, type Project } from "@/lib/projects"
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <Reveal delay={index * 90} className="h-full">
-      <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft transition-all duration-500 hover:-translate-y-1">
+      <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl card-tint border border-border bg-card shadow-soft transition-all duration-500 hover:-translate-y-1">
         {/* halo de couleur au survol */}
         <span
           aria-hidden
