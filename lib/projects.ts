@@ -177,6 +177,45 @@ export const projects: Project[] = [
     ],
     color: { from: "#20d0e0", to: "#10e0b0", solid: "#22d3ee", rainbow: "#f35831" },
   },
+  {
+    slug: "wedding241",
+    name: "Wedding241",
+    alt: "Wedding241, plateforme de gestion de mariage",
+    image: "/wedding241.jpg",
+    description:
+      "Plateforme de gestion de mariage : invités, billets avec QR code, programme et site public pour les mariés. Elle est en cours d'évolution vers Diwel, une offre pour plusieurs organisateurs.",
+    techs: ["Next.js", "FastAPI", "PostgreSQL", "Git"],
+    link: {
+      href: "https://wedding241.site",
+      label: "Visiter la plateforme",
+      kind: "render",
+    },
+    kind: "Plateforme web (Next.js + FastAPI)",
+    purpose:
+      "Wedding241 aide un couple à organiser son mariage au même endroit : liste d'invités, billets personnalisés avec QR code, programme de la journée et petit site public pour les invités. Le jour J, l'équipe scanne les billets à l'entrée. Elle a d'abord été construite pour un couple réel, puis a évolué vers Diwel, une version pensée pour plusieurs organisateurs.",
+    features: [
+      { title: "Invités et billets", text: "Ajout des invités un par un ou en liste, tables, et un billet personnel par invité avec un lien unique et un QR code." },
+      { title: "Envoi des billets par e-mail", text: "Envoi à un invité ou à tous en une fois, avec un modèle d'e-mail élégant aux couleurs du mariage." },
+      { title: "Site public du mariage", text: "Une page d'accueil, un programme, des infos pratiques et une galerie, accessibles depuis le lien de l'invitation." },
+      { title: "Scan à l'entrée", text: "Le jour J, la personne à l'accueil scanne le QR code du billet et l'arrivée est enregistrée, avec un journal des passages." },
+      { title: "Espace organisateur", text: "Tableau de bord avec les statistiques des invités, édition du site public et gestion de l'équipe qui aide à organiser." },
+      { title: "Forfaits et portail d'administration", text: "Trois forfaits (Essentiel, Confort, Prestige) et un portail réservé à l'équipe pour suivre les espaces, les utilisateurs et les statistiques de visites." },
+    ],
+    howTo: [
+      { title: "Pour les mariés", steps: ["Créer son espace de mariage et choisir un forfait.", "Ajouter les invités, puis personnaliser le site public et le programme.", "Envoyer les billets par e-mail à tous les invités."] },
+      { title: "Pour un invité", steps: ["Ouvrir le lien reçu dans l'invitation.", "Consulter le programme et les informations pratiques.", "Présenter le QR code du billet à l'entrée le jour J."] },
+      { title: "Pour l'accueil", steps: ["Se connecter à la page de scan.", "Scanner le QR code de chaque billet.", "Voir tout de suite si l'invité est attendu."] },
+    ],
+    stack: [
+      { label: "Interface", value: "Next.js 16, React 19 et Tailwind CSS, avec génération de billets en PDF et de QR codes" },
+      { label: "API", value: "FastAPI avec SQLAlchemy et migrations Alembic, limitation du nombre de requêtes sur les routes sensibles" },
+      { label: "Base de données", value: "PostgreSQL" },
+      { label: "Connexion", value: "Cookies sécurisés avec jeton JWT, et double authentification (TOTP) pour le portail d'administration" },
+      { label: "E-mails", value: "Resend" },
+      { label: "Déploiement", value: "Render : un service pour l'API, un pour le site et un pour le portail d'administration" },
+    ],
+    color: { from: "#3a4fd8", to: "#ffc400", solid: "#ffc400", rainbow: "#ffc400" },
+  },
 ]
 
 export const getProject = (slug: string) =>
