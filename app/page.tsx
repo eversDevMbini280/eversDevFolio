@@ -1,9 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import {
-  ArrowRight,
   BadgeCheck,
-  Check,
   Download,
   GraduationCap,
   Github,
@@ -14,19 +12,12 @@ import {
 import { ProjectsSection } from "@/components/projects-section"
 import { Reveal } from "@/components/reveal"
 import { SiteHeader } from "@/components/site-header"
+import { SkillCard, TechCard, TechGroup } from "@/components/skill-cards"
 import { projectGradient, projects } from "@/lib/projects"
 
 /* ------------------------------------------------------------------ */
 /* Petits blocs réutilisables                                          */
 /* ------------------------------------------------------------------ */
-
-function Chip({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="font-pixel inline-block rounded-full border border-border bg-secondary px-3.5 py-1.5 text-sm text-secondary-foreground">
-      {children}
-    </span>
-  )
-}
 
 function SectionTitle({ children, sub }: { children: React.ReactNode; sub?: string }) {
   return (
@@ -34,27 +25,6 @@ function SectionTitle({ children, sub }: { children: React.ReactNode; sub?: stri
       <h2 className="text-balance text-4xl tracking-tight md:text-5xl">{children}</h2>
       {sub && <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">{sub}</p>}
     </Reveal>
-  )
-}
-
-/** Tableau à lignes, comme la liste des modèles de canirun.ai. */
-function RowTable({ rows }: { rows: { label: string; items: string[] }[] }) {
-  return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-soft">
-      {rows.map((row) => (
-        <div
-          key={row.label}
-          className="flex flex-col gap-3 border-b border-border px-6 py-5 transition-colors last:border-0 hover:bg-secondary/60 sm:flex-row sm:items-center sm:gap-8"
-        >
-          <p className="w-full text-[0.95rem] text-muted-foreground sm:w-56 sm:shrink-0">{row.label}</p>
-          <div className="flex flex-wrap gap-2">
-            {row.items.map((item) => (
-              <Chip key={item}>{item}</Chip>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
   )
 }
 
@@ -119,7 +89,7 @@ export default function Portfolio() {
                 className="font-pixel group inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3 text-base text-background transition-transform duration-300 hover:scale-[1.03]"
               >
                 Voir les Projets
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                
               </a>
               <a
                 href="#contact"
@@ -168,7 +138,7 @@ export default function Portfolio() {
                     key={project.slug}
                     href={`/projets/${project.slug}`}
                     className="transition-opacity hover:opacity-70"
-                    style={{ color: project.color.solid }}
+                    style={{ color: project.color.rainbow }}
                   >
                     {project.name}
                   </a>
@@ -228,38 +198,37 @@ export default function Portfolio() {
             <Reveal>
               <h3 className="mb-6 text-2xl tracking-tight">Expertise Backend</h3>
               <div className="mb-14 grid gap-3 md:grid-cols-2">
-                {[
-                  "Gestion de bases de données avec SQL (PostgreSQL, MySQL, SQLite)",
-                  "Création d'APIs RESTful avec Django",
-                  "Intégration de services tiers (Gmail...)",
-                  "Gestion de tokens (JWT, OAuth)",
-                  "Déploiement cloud avec Vercel et Render",
-                  "Contrôle de version et collaboration via Git et GitHub",
-                ].map((skill) => (
-                  <div
-                    key={skill}
-                    className="flex items-start gap-3 rounded-xl border border-border bg-card px-4 py-3.5 transition-colors duration-300 hover:border-foreground/30"
-                  >
-                    <span className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full brand-gradient text-white">
-                      <Check className="h-3 w-3" strokeWidth={3} />
-                    </span>
-                    <span className="text-[0.98rem]">{skill}</span>
-                  </div>
-                ))}
+                <SkillCard logos={["postgresql", "mysql", "sqlite"]}>Gestion de bases de données avec SQL (PostgreSQL, MySQL, SQLite)</SkillCard>
+                <SkillCard logos={["django", "drf"]}>Création d&apos;APIs RESTful avec Django</SkillCard>
+                <SkillCard logos={["gmail"]}>Intégration de services tiers (Gmail...)</SkillCard>
+                <SkillCard logos={["jwt", "oauth"]}>Gestion de tokens (JWT, OAuth)</SkillCard>
+                <SkillCard logos={["vercel", "render"]}>Déploiement cloud avec Vercel et Render</SkillCard>
+                <SkillCard logos={["git", "github"]}>Contrôle de version et collaboration via Git et GitHub</SkillCard>
               </div>
             </Reveal>
 
             <Reveal>
               <h4 className="mb-6 text-2xl tracking-tight">Technologies Utilisées</h4>
-              <RowTable
-                rows={[
-                  { label: "Langages", items: ["Python"] },
-                  { label: "Frameworks", items: ["Django", "Django REST"] },
-                  { label: "Bases de Données", items: ["PostgreSQL", "MySQL", "SQLite"] },
-                  { label: "Contrôle de Version", items: ["Git", "GitHub"] },
-                  { label: "Déploiement", items: ["Vercel", "Render"] },
-                ]}
-              />
+              <TechGroup title="Langages">
+                <TechCard logo="python" level="Intermédiaire" />
+              </TechGroup>
+              <TechGroup title="Frameworks">
+                <TechCard logo="django" level="Intermédiaire" />
+                <TechCard logo="drf" level="Intermédiaire" />
+              </TechGroup>
+              <TechGroup title="Bases de Données">
+                <TechCard logo="postgresql" level="Intermédiaire" />
+                <TechCard logo="mysql" level="Intermédiaire" />
+                <TechCard logo="sqlite" level="Intermédiaire" />
+              </TechGroup>
+              <TechGroup title="Contrôle de Version">
+                <TechCard logo="git" level="Intermédiaire" />
+                <TechCard logo="github" level="Intermédiaire" />
+              </TechGroup>
+              <TechGroup title="Déploiement">
+                <TechCard logo="vercel" level="Débutant" />
+                <TechCard logo="render" level="Intermédiaire" />
+              </TechGroup>
             </Reveal>
 
             <Reveal className="mt-20">
@@ -268,24 +237,28 @@ export default function Portfolio() {
               </p>
               <h3 className="mb-6 text-2xl tracking-tight">Compétences Frontend</h3>
               <div className="mb-10 grid gap-3 md:grid-cols-2">
-                {["Création d'interfaces", "Conception de maquettes"].map((skill) => (
-                  <div
-                    key={skill}
-                    className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-4 transition-colors duration-300 hover:border-foreground/30"
-                  >
-                    <span className="h-2 w-2 shrink-0 rounded-full brand-gradient" />
-                    <span>{skill}</span>
-                  </div>
-                ))}
+                <SkillCard logos={["html", "css", "nextjs"]}>Création d&apos;interfaces</SkillCard>
+                <SkillCard logos={["figma", "canva", "pinterest"]}>Conception de maquettes</SkillCard>
+                <SkillCard logos={["claude", "gemini", "codex"]}>Maîtrise de l&apos;IA : Claude Code, Gemini, Codex</SkillCard>
               </div>
               <h4 className="mb-6 text-2xl tracking-tight">Technologies Utilisées</h4>
-              <RowTable
-                rows={[
-                  { label: "Langages", items: ["HTML", "CSS"] },
-                  { label: "Framework", items: ["Next.js"] },
-                  { label: "Outils de Design", items: ["Figma", "Canvas", "Pinterest"] },
-                ]}
-              />
+              <TechGroup title="Langages">
+                <TechCard logo="html" level="Intermédiaire" />
+                <TechCard logo="css" level="Intermédiaire" />
+              </TechGroup>
+              <TechGroup title="Framework">
+                <TechCard logo="nextjs" level="Intermédiaire" />
+              </TechGroup>
+              <TechGroup title="Outils de Design">
+                <TechCard logo="figma" level="Débutant" />
+                <TechCard logo="canva" level="Débutant" />
+                <TechCard logo="pinterest" level="Débutant" />
+              </TechGroup>
+              <TechGroup title="Outils d'IA">
+                <TechCard logo="claude" level="Intermédiaire" />
+                <TechCard logo="gemini" level="Intermédiaire" />
+                <TechCard logo="codex" level="Intermédiaire" />
+              </TechGroup>
             </Reveal>
           </div>
         </section>
@@ -294,7 +267,7 @@ export default function Portfolio() {
         {/* Projets                                                     */}
         {/* ---------------------------------------------------------- */}
         <section id="projects" className="scroll-mt-16 px-5 py-24 sm:px-8">
-          <div className="mx-auto max-w-6xl">
+          <div className="mx-auto max-w-7xl">
             <SectionTitle>Projets</SectionTitle>
             <ProjectsSection />
           </div>

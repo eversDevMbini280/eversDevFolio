@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react"
 import { PlatformIcon, platformName } from "@/components/platform-icon"
 import { SiteHeader } from "@/components/site-header"
 import { getProject, projectGradient, projects } from "@/lib/projects"
@@ -51,7 +50,6 @@ export default function ProjectPage({ params }: Props) {
             href="/#projects"
             className="anim-fade-up group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
-            <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
             Tous les projets
           </Link>
 
@@ -111,11 +109,10 @@ export default function ProjectPage({ params }: Props) {
                 className="font-pixel group mt-10 inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-base text-white shadow-lg transition-transform duration-300 hover:scale-[1.03]"
                 style={{ backgroundImage: gradient, boxShadow: `0 14px 34px -12px ${project.color.solid}aa` }}
               >
-                <span className="inline-flex rounded-full bg-white/90 p-0.5 text-black">
+                <span className="inline-flex rounded-full bg-white p-1 text-black">
                   <PlatformIcon kind={project.link.kind} className="h-5 w-5" />
                 </span>
                 {project.link.label}
-                <ExternalLink className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
 
@@ -159,10 +156,8 @@ export default function ProjectPage({ params }: Props) {
               >
                 <span className="text-xs uppercase tracking-wider text-muted-foreground">{label}</span>
                 <span className="mt-1 flex items-center justify-between gap-4 text-2xl tracking-tight">
-                  {icon === "left" && <ArrowLeft className="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-1" />}
-                  <span className={icon === "left" ? "mr-auto ml-3" : ""}>{item.name}</span>
-                  {icon === "right" && <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />}
-                </span>
+                                    <span>{item.name}</span>
+                                  </span>
                 <span
                   className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
                   style={{ backgroundImage: projectGradient(item) }}

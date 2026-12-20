@@ -43,7 +43,7 @@ export function ProjectsSection() {
       </p>
 
       {/* clé = filtre : les cartes rejouent leur apparition à chaque changement */}
-      <div key={filter} className="grid gap-8 lg:grid-cols-2">
+      <div key={filter} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {visible.map((project, index) => (
           <ProjectCard key={project.slug} project={project} index={index} />
         ))}

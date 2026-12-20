@@ -18,6 +18,8 @@ export type Project = {
     to: string
     /** Couleur unie pour les petits éléments (texte, bordure au survol). */
     solid: string
+    /** Couleur de la ligne arc-en-ciel du profil (celle de canirun.ai). */
+    rainbow: string
   }
 }
 
@@ -35,7 +37,7 @@ export const projects: Project[] = [
       label: "Voir sur GitHub",
       kind: "github",
     },
-    color: { from: "#22c55e", to: "#a3e635", solid: "#62d64a" },
+    color: { from: "#e830c8", to: "#b060d0", solid: "#e830c8", rainbow: "#62d64a" },
   },
   {
     slug: "gestploided",
@@ -50,7 +52,7 @@ export const projects: Project[] = [
       label: "Visiter la plateforme",
       kind: "render",
     },
-    color: { from: "#a3e635", to: "#f59e0b", solid: "#ccc220" },
+    color: { from: "#b060d0", to: "#7090e0", solid: "#b060d0", rainbow: "#ccc220" },
   },
   {
     slug: "icefripshop",
@@ -65,7 +67,7 @@ export const projects: Project[] = [
       label: "Visiter la boutique",
       kind: "render",
     },
-    color: { from: "#f59e0b", to: "#f76b1e", solid: "#f88312" },
+    color: { from: "#7090e0", to: "#20d0e0", solid: "#5b8def", rainbow: "#f88312" },
   },
   {
     slug: "gabon-culture-urbaine",
@@ -80,7 +82,7 @@ export const projects: Project[] = [
       label: "Visiter la plateforme",
       kind: "railway",
     },
-    color: { from: "#f76b1e", to: "#ef4444", solid: "#f35831" },
+    color: { from: "#20d0e0", to: "#10e0b0", solid: "#22d3ee", rainbow: "#f35831" },
   },
 ]
 
