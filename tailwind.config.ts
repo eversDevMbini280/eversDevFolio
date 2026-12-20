@@ -19,6 +19,22 @@ const config: Config = {
       },
     },
     extend: {
+      fontFamily: {
+        serif: [
+          '"Source Serif 4 Variable"',
+          "Charter",
+          "Georgia",
+          "Times New Roman",
+          "serif",
+        ],
+        sans: [
+          '"Source Serif 4 Variable"',
+          "Charter",
+          "Georgia",
+          "Times New Roman",
+          "serif",
+        ],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
