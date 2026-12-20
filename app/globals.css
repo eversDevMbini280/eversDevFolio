@@ -304,7 +304,7 @@ html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
 
 /* Cartes « verre dépoli » : même matière que les dossiers (dégradé du logo, reflet, ombre) mais plus discrète */
 .card-tint {
-  background-image: linear-gradient(100deg, #e830c82a, #7090e024 55%, #20d0e02a);
+  background-image: linear-gradient(100deg, #e830c818, #7090e014 55%, #20d0e018);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 10px 24px -14px rgb(0 0 0 / 0.35);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -312,7 +312,7 @@ html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
 .dark .card-tint {
   /* en sombre : légèrement assombri, comme l'icône de dossier posée sur la carte */
   background-image:
-    linear-gradient(100deg, #e830c836, #7090e030 55%, #20d0e036),
+    linear-gradient(100deg, #e830c816, #7090e012 55%, #20d0e016),
     linear-gradient(rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.38));
   --foreground: 0 0% 100%;
   --muted-foreground: 0 0% 90%;
