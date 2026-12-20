@@ -32,6 +32,8 @@ export function SpacetimeGrid() {
     let raf = 0
     let visible = true
     let last = 0
+    // appareils modestes (vieux iPhone, 2 cœurs) : 15 images/s pour rester fluide
+    const minFrame = (navigator.hardwareConcurrency ?? 4) <= 2 ? 66 : 33
     const mask = document.createElement("canvas")
     const mctx = mask.getContext("2d")!
 
@@ -138,7 +140,7 @@ export function SpacetimeGrid() {
 
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop)
-      if (!visible || now - last < 33) return
+      if (!visible || now - last < minFrame) return
       last = now
       draw(now)
     }
