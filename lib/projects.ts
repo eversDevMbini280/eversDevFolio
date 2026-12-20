@@ -12,6 +12,16 @@ export type Project = {
   description: string
   techs: string[]
   link: ProjectLink
+  /** Nature du projet (affichée dans la fiche). */
+  kind: string
+  /** À quoi sert le projet, pour qui. */
+  purpose: string
+  /** Principales fonctionnalités. */
+  features: { title: string; text: string }[]
+  /** Comment l'utiliser, étape par étape. */
+  howTo: { title: string; steps: string[] }[]
+  /** Ce qu'il y a sous le capot. */
+  stack: { label: string; value: string }[]
   /** Couleur propre au projet : dégradé vif utilisé partout (barre, lueur, boutons). */
   color: {
     from: string
@@ -37,6 +47,25 @@ export const projects: Project[] = [
       label: "Voir sur GitHub",
       kind: "github",
     },
+    kind: "API back-end (Django REST)",
+    purpose:
+      "MyAppBirthday sert à organiser une fête d'anniversaire sans tableur ni messages dispersés. Chaque invité s'inscrit lui-même, reçoit automatiquement un billet numéroté et un e-mail de confirmation. L'organisateur retrouve tous les inscrits au même endroit, et lui seul peut les gérer.",
+    features: [
+      { title: "Inscription ouverte aux invités", text: "N'importe quel invité peut s'inscrire sans compte : nom, prénom, âge, adresse, téléphone et e-mail. Le téléphone et l'e-mail sont uniques, donc pas de doublon." },
+      { title: "Billet généré automatiquement", text: "À chaque inscription, un billet est créé et rattaché à l'invité, avec son numéro. Tout se fait dans une seule transaction : si le billet échoue, l'inscription est annulée." },
+      { title: "E-mail de confirmation", text: "L'invité reçoit un message avec ses informations et son numéro de billet, envoyé depuis un compte Gmail via l'API Gmail." },
+      { title: "Espace organisateur protégé", text: "Seul un administrateur authentifié peut consulter, modifier ou supprimer les invités et les billets. L'accès se fait par jeton JWT." },
+    ],
+    howTo: [
+      { title: "Pour un invité", steps: ["Remplir le formulaire d'inscription à la fête.", "Recevoir l'e-mail de confirmation avec son numéro de billet.", "Présenter ce numéro le jour de la fête."] },
+      { title: "Pour l'organisateur", steps: ["Se connecter pour obtenir un jeton d'accès.", "Consulter la liste des invités et des billets.", "Corriger une inscription ou retirer un invité si besoin."] },
+    ],
+    stack: [
+      { label: "Langage et framework", value: "Python, Django 5 et Django REST Framework" },
+      { label: "Authentification", value: "JWT (SimpleJWT) avec permissions d'administrateur sur mesure" },
+      { label: "E-mails", value: "API Gmail avec OAuth 2.0" },
+      { label: "Architecture", value: "API REST : invités, billets et administrateurs (routes /invites, /billets, /admin)" },
+    ],
     color: { from: "#e830c8", to: "#b060d0", solid: "#e830c8", rainbow: "#62d64a" },
   },
   {
@@ -52,6 +81,26 @@ export const projects: Project[] = [
       label: "Visiter la plateforme",
       kind: "render",
     },
+    kind: "Application web monolithique (Django)",
+    purpose:
+      "gestPloided aide une entreprise à organiser ses équipes : on crée l'entreprise, ses services et ses employés au même endroit. Le directeur des ressources humaines (DRH) s'inscrit, déclare son entreprise et gère ensuite le personnel de chaque service.",
+    features: [
+      { title: "Inscription d'un DRH", text: "Le DRH crée son compte et il est connecté tout de suite. Son rôle et son poste sont renseignés automatiquement." },
+      { title: "Fiche entreprise complète", text: "Nom, adresse, forme juridique (SARL, SA, SAS…), secteur d'activité, effectif, coordonnées. Elle se modifie ou se supprime depuis le profil." },
+      { title: "Services créés d'office", text: "Selon le secteur choisi (industrie, services, commerce, agriculture, BTP), les services habituels sont créés automatiquement, avec RH, comptabilité, direction et juridique pour tous." },
+      { title: "Budget et objectifs par service", text: "Chaque service a son numéro, son e-mail, son budget annuel et ses objectifs, modifiables à tout moment." },
+      { title: "Gestion des employés", text: "Ajout, modification et suppression d'un employé avec son poste, son service, son contact et son salaire, depuis une liste unique." },
+    ],
+    howTo: [
+      { title: "Premiers pas", steps: ["Ouvrir la plateforme et créer un compte DRH.", "Renseigner l'entreprise : le secteur d'activité fait apparaître les services adaptés.", "Compléter chaque service avec son budget et ses objectifs."] },
+      { title: "Au quotidien", steps: ["Ajouter les employés et les rattacher à un service.", "Retrouver et mettre à jour leurs informations depuis la liste du personnel.", "Se déconnecter en fin de session."] },
+    ],
+    stack: [
+      { label: "Langage et framework", value: "Python et Django 5 (pages générées côté serveur)" },
+      { label: "Base de données", value: "PostgreSQL en production, configurée par variable d'environnement" },
+      { label: "Déploiement", value: "Render, avec Gunicorn et WhiteNoise pour les fichiers statiques" },
+      { label: "Architecture", value: "Monolithe à deux applications, employés et entreprise, qui se déclenchent entre elles" },
+    ],
     color: { from: "#b060d0", to: "#7090e0", solid: "#b060d0", rainbow: "#ccc220" },
   },
   {
@@ -67,6 +116,27 @@ export const projects: Project[] = [
       label: "Visiter la boutique",
       kind: "render",
     },
+    kind: "Boutique en ligne (Next.js + FastAPI)",
+    purpose:
+      "IceFripShop est une boutique de friperie en ligne pensée pour le Gabon. Le client choisit ses articles, remplit son panier et règle sa commande avec Mobile Money, sans quitter le site. Le gérant dispose de son propre tableau de bord pour tenir la boutique.",
+    features: [
+      { title: "Catalogue par univers", text: "Les articles sont classés en trois univers : Tendance, Essentiel et Exclusivité. Chacun a sa page." },
+      { title: "Panier et favoris", text: "Le client garde ses coups de cœur et prépare sa commande à son rythme." },
+      { title: "Paiement Mobile Money", text: "Au moment de finaliser, le client paie avec Airtel Money ou Moov Money. La commande se met à jour toute seule dès que le paiement est confirmé." },
+      { title: "Tableau de bord du gérant", text: "Produits (avec envoi des photos), commandes, clients, messages reçus, statistiques et analyses des ventes, et réglages de la boutique." },
+      { title: "Contact et aide", text: "Un formulaire de contact, une page d'aide et une page À propos pour rassurer le client." },
+    ],
+    howTo: [
+      { title: "Pour un client", steps: ["Parcourir les articles Tendance, Essentiel et Exclusivité.", "Ajouter ses choix au panier ou aux favoris.", "Se connecter, finaliser la commande et payer par Mobile Money."] },
+      { title: "Pour le gérant", steps: ["Se connecter à l'espace d'administration.", "Publier un article avec ses photos et son prix.", "Suivre les commandes, répondre aux messages et lire les statistiques."] },
+    ],
+    stack: [
+      { label: "Interface", value: "Next.js 15, React 19, Tailwind CSS 4 et Framer Motion" },
+      { label: "API", value: "FastAPI avec SQLAlchemy et migrations Alembic" },
+      { label: "Données", value: "Utilisateurs, produits, commandes, paiements, messages et réglages" },
+      { label: "Paiement", value: "Intégration d'un prestataire Mobile Money avec retour automatique (callback) vers la commande" },
+      { label: "Déploiement", value: "Render" },
+    ],
     color: { from: "#7090e0", to: "#20d0e0", solid: "#5b8def", rainbow: "#f88312" },
   },
   {
@@ -82,6 +152,29 @@ export const projects: Project[] = [
       label: "Visiter la plateforme",
       kind: "railway",
     },
+    kind: "Média en ligne (Next.js + FastAPI)",
+    purpose:
+      "Gabon Culture Urbaine est un média en ligne qui met en avant la culture urbaine gabonaise : ses artistes, ses événements et ses histoires. Les lecteurs y trouvent actualités, musique, cinéma et télévision en direct. L'équipe publie et gère tout le contenu depuis un espace d'administration.",
+    features: [
+      { title: "Culture urbaine", text: "Buzz, rap, Afrotcham, stories, cinéma et comédie, avec des pages dédiées aux artistes." },
+      { title: "Actualités, sciences et traditions", text: "Rubriques d'actualité, de sciences et technologies, d'arts et traditions (les ethnies du Gabon) et d'entrepreneuriat avec des histoires de réussite." },
+      { title: "Événements", text: "Agenda des événements à venir, avec leur page de détail." },
+      { title: "Télévision en ligne", text: "Direct TV, grille des programmes de la semaine (consultable aussi en PDF) et présentateurs." },
+      { title: "Recommandations croisées", text: "À la fin d'un article, le site propose des contenus proches des autres rubriques pour inviter à continuer la lecture." },
+      { title: "Publicité et boutique", text: "Bannières publicitaires qui restent visibles au défilement et une boutique intégrée." },
+      { title: "Espace d'administration", text: "Articles, catégories, sections, artistes, événements, vidéos, publicités et page À propos, avec un éditeur de texte riche et des statistiques." },
+    ],
+    howTo: [
+      { title: "Pour un lecteur", steps: ["Choisir une rubrique dans la barre de navigation.", "Ouvrir un article, un artiste ou un événement.", "Suivre la Direct TV ou consulter la grille des programmes."] },
+      { title: "Pour l'équipe", steps: ["Se connecter à l'espace d'administration.", "Rédiger ou modifier un article avec l'éditeur de texte riche.", "Ajouter les images et vidéos, puis publier."] },
+    ],
+    stack: [
+      { label: "Interface", value: "Next.js, React 19 et Tailwind CSS, animations avec GSAP et Framer Motion" },
+      { label: "Connexion", value: "NextAuth pour l'espace d'administration" },
+      { label: "Édition", value: "Éditeurs de texte riche CKEditor et TinyMCE, avec nettoyage du HTML" },
+      { label: "API", value: "FastAPI avec SQLAlchemy et migrations Alembic" },
+      { label: "Déploiement", value: "Railway, avec un fichier de déploiement prévu pour Render" },
+    ],
     color: { from: "#20d0e0", to: "#10e0b0", solid: "#22d3ee", rainbow: "#f35831" },
   },
 ]

@@ -102,6 +102,54 @@ export default function ProjectPage({ params }: Props) {
               <h2 className="mb-4 text-2xl tracking-tight">Description</h2>
               <p className="text-xl leading-relaxed text-muted-foreground">{project.description}</p>
 
+              <h2 className="mb-4 mt-12 text-2xl tracking-tight">À quoi sert le projet</h2>
+              <p className="text-lg leading-relaxed text-muted-foreground">{project.purpose}</p>
+
+              <h2 className="mb-5 mt-12 text-2xl tracking-tight">Fonctionnalités</h2>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {project.features.map((f) => (
+                  <li key={f.title} className="rounded-xl border border-border bg-card p-4">
+                    <span className="mb-3 block h-1 w-8 rounded-full" style={{ backgroundImage: gradient }} />
+                    <p className="font-pixel text-[0.95rem] leading-snug">{f.title}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
+                  </li>
+                ))}
+              </ul>
+
+              <h2 className="mb-5 mt-12 text-2xl tracking-tight">Comment l&apos;utiliser</h2>
+              <div className="grid gap-5 sm:grid-cols-2">
+                {project.howTo.map((g) => (
+                  <div key={g.title} className="rounded-xl border border-border bg-card p-5">
+                    <p className="font-pixel text-[0.95rem]" style={{ color: project.color.solid }}>
+                      {g.title}
+                    </p>
+                    <ol className="mt-4 space-y-3">
+                      {g.steps.map((step, i) => (
+                        <li key={step} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
+                          <span
+                            className="font-pixel mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs text-white"
+                            style={{ backgroundImage: gradient }}
+                          >
+                            {i + 1}
+                          </span>
+                          <span>{step}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
+              </div>
+
+              <h2 className="mb-5 mt-12 text-2xl tracking-tight">Sous le capot</h2>
+              <dl className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+                {project.stack.map((row) => (
+                  <div key={row.label} className="grid gap-1 px-5 py-3.5 text-sm sm:grid-cols-[11rem_1fr] sm:gap-4">
+                    <dt className="text-muted-foreground">{row.label}</dt>
+                    <dd>{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
               <a
                 href={project.link.href}
                 target="_blank"
@@ -122,6 +170,10 @@ export default function ProjectPage({ params }: Props) {
             >
               <div className="border-b border-border px-5 py-3.5 text-[0.95rem]">Fiche du projet</div>
               <dl className="divide-y divide-border text-[0.95rem]">
+                <div className="flex items-center justify-between gap-4 px-5 py-4">
+                  <dt className="text-muted-foreground">Type</dt>
+                  <dd className="text-right">{project.kind}</dd>
+                </div>
                 <div className="flex items-center justify-between px-5 py-4">
                   <dt className="text-muted-foreground">Technologies</dt>
                   <dd className="tabular">{project.techs.length}</dd>
