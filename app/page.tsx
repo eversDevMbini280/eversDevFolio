@@ -143,7 +143,7 @@ export default function Portfolio() {
                   transitionDelay: "400ms",
                 }}
               />
-              <div className="mt-3 flex flex-wrap justify-between gap-x-3 gap-y-1 text-center text-xs sm:text-sm">
+              <div className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-center text-xs sm:text-sm">
                 {projects.map((project) => (
                   <a
                     key={project.slug}

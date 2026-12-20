@@ -57,15 +57,24 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
               </li>
             ))}
             <li className="ml-auto">
-              <a
-                href={project.link.href}
-                target="_blank"
-                rel="noreferrer"
-                className="font-pixel relative z-20 inline-block rounded-full px-3 py-0.5 text-xs text-white transition-transform duration-300 hover:scale-105"
-                style={{ backgroundImage: projectGradient(project) }}
-              >
-                Visiter
-              </a>
+              {project.link ? (
+                <a
+                  href={project.link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-pixel relative z-20 inline-block rounded-full px-3 py-0.5 text-xs text-white transition-transform duration-300 hover:scale-105"
+                  style={{ backgroundImage: projectGradient(project) }}
+                >
+                  Visiter
+                </a>
+              ) : (
+                <span
+                  className="font-pixel inline-block rounded-full px-3 py-0.5 text-xs text-white"
+                  style={{ backgroundImage: projectGradient(project) }}
+                >
+                  Voir la fiche
+                </span>
+              )}
             </li>
           </ul>
         </div>

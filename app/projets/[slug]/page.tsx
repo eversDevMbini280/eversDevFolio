@@ -150,18 +150,20 @@ export default function ProjectPage({ params }: Props) {
                 ))}
               </dl>
 
-              <a
-                href={project.link.href}
-                target="_blank"
-                rel="noreferrer"
-                className="font-pixel group mt-10 inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-base text-white shadow-lg transition-transform duration-300 hover:scale-[1.03]"
-                style={{ backgroundImage: gradient, boxShadow: `0 14px 34px -12px ${project.color.solid}aa` }}
-              >
-                <span className="inline-flex rounded-full bg-white p-1 text-black">
-                  <PlatformIcon kind={project.link.kind} className="h-5 w-5" />
-                </span>
-                {project.link.label}
-              </a>
+              {project.link && (
+                <a
+                  href={project.link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-pixel group mt-10 inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-base text-white shadow-lg transition-transform duration-300 hover:scale-[1.03]"
+                  style={{ backgroundImage: gradient, boxShadow: `0 14px 34px -12px ${project.color.solid}aa` }}
+                >
+                  <span className="inline-flex rounded-full bg-white p-1 text-black">
+                    <PlatformIcon kind={project.link.kind} className="h-5 w-5" />
+                  </span>
+                  {project.link.label}
+                </a>
+              )}
             </div>
 
             <aside
@@ -181,8 +183,14 @@ export default function ProjectPage({ params }: Props) {
                 <div className="flex items-center justify-between px-5 py-4">
                   <dt className="text-muted-foreground">Plateforme</dt>
                   <dd className="flex items-center gap-2">
-                    <PlatformIcon kind={project.link.kind} className="h-4 w-4" />
-                    {platformName(project.link.kind)}
+                    {project.link ? (
+                      <>
+                        <PlatformIcon kind={project.link.kind} className="h-4 w-4" />
+                        {platformName(project.link.kind)}
+                      </>
+                    ) : (
+                      "Dépôt privé"
+                    )}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between px-5 py-4">

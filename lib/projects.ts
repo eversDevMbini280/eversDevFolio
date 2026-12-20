@@ -11,7 +11,8 @@ export type Project = {
   image: string
   description: string
   techs: string[]
-  link: ProjectLink
+  /** Absent quand le projet n'a pas de page publique (outil privé). */
+  link?: ProjectLink
   /** Nature du projet (affichée dans la fiche). */
   kind: string
   /** À quoi sert le projet, pour qui. */
@@ -66,7 +67,7 @@ export const projects: Project[] = [
       { label: "E-mails", value: "API Gmail avec OAuth 2.0" },
       { label: "Architecture", value: "API REST : invités, billets et administrateurs (routes /invites, /billets, /admin)" },
     ],
-    color: { from: "#e830c8", to: "#b060d0", solid: "#e830c8", rainbow: "#62d64a" },
+    color: { from: "#e830c8", to: "#b060d0", solid: "#e830c8", rainbow: "#22c55e" },
   },
   {
     slug: "gestploided",
@@ -101,7 +102,7 @@ export const projects: Project[] = [
       { label: "Déploiement", value: "Render, avec Gunicorn et WhiteNoise pour les fichiers statiques" },
       { label: "Architecture", value: "Monolithe à deux applications, employés et entreprise, qui se déclenchent entre elles" },
     ],
-    color: { from: "#b060d0", to: "#7090e0", solid: "#b060d0", rainbow: "#ccc220" },
+    color: { from: "#b060d0", to: "#7090e0", solid: "#b060d0", rainbow: "#78db43" },
   },
   {
     slug: "icefripshop",
@@ -137,7 +138,7 @@ export const projects: Project[] = [
       { label: "Paiement", value: "Intégration d'un prestataire Mobile Money avec retour automatique (callback) vers la commande" },
       { label: "Déploiement", value: "Render" },
     ],
-    color: { from: "#7090e0", to: "#20d0e0", solid: "#5b8def", rainbow: "#f88312" },
+    color: { from: "#7090e0", to: "#20d0e0", solid: "#5b8def", rainbow: "#bece27" },
   },
   {
     slug: "gabon-culture-urbaine",
@@ -175,7 +176,7 @@ export const projects: Project[] = [
       { label: "API", value: "FastAPI avec SQLAlchemy et migrations Alembic" },
       { label: "Déploiement", value: "Railway, avec un fichier de déploiement prévu pour Render" },
     ],
-    color: { from: "#20d0e0", to: "#10e0b0", solid: "#22d3ee", rainbow: "#f35831" },
+    color: { from: "#20d0e0", to: "#10e0b0", solid: "#22d3ee", rainbow: "#f59e0b" },
   },
   {
     slug: "wedding241",
@@ -184,7 +185,7 @@ export const projects: Project[] = [
     image: "/wedding241.jpg",
     description:
       "Plateforme de gestion de mariage : invités, billets avec QR code, programme et site public pour les mariés. Elle est en cours d'évolution vers Diwel, une offre pour plusieurs organisateurs.",
-    techs: ["Next.js", "FastAPI", "PostgreSQL", "Git"],
+    techs: ["Next.js", "FastApi", "PostgreSQL", "Git"],
     link: {
       href: "https://wedding241.site",
       label: "Visiter la plateforme",
@@ -214,7 +215,76 @@ export const projects: Project[] = [
       { label: "E-mails", value: "Resend" },
       { label: "Déploiement", value: "Render : un service pour l'API, un pour le site et un pour le portail d'administration" },
     ],
-    color: { from: "#5b7cff", to: "#1f2f9c", solid: "#4a68f0", rainbow: "#e5262b" },
+    color: { from: "#5b7cff", to: "#1f2f9c", solid: "#4a68f0", rainbow: "#f67c18" },
+  },
+  {
+    slug: "veriforma",
+    name: "veriForma",
+    alt: "veriForma, page des statistiques",
+    image: "/veriforma.jpg",
+    description:
+      "Outil sur mesure, développé pour une seule entreprise, qui gère les apprenants, émet des certificats et des attestations de formation et permet de les vérifier publiquement par QR code.",
+    techs: ["Next.js", "FastApi", "PostgreSQL", "Git"],
+    kind: "Outil sur mesure pour une entreprise (Next.js + FastAPI)",
+    purpose:
+      "veriForma est un outil développé spécialement pour une seule entreprise. Il lui permet d'émettre ses certificats et attestations de formation, chacun avec un QR code, puis de les faire vérifier par n'importe qui : en scannant le QR code, on voit tout de suite si le document est valide, bientôt expiré, expiré ou retiré. L'équipe suit son activité depuis un tableau de bord avec des statistiques.",
+    features: [
+      { title: "Tableau de bord et statistiques", text: "Nombre de personnes formées, activité du mois, répartition des documents valides, bientôt expirés et expirés, et courbe des six derniers mois, avec un filtre par période." },
+      { title: "Certificats et attestations", text: "Création des documents avec la photo de l'apprenant, la formation, les dates et le formateur, puis téléchargement du QR code de chacun." },
+      { title: "Vérification publique", text: "Une page publique, ouverte en scannant le QR code, qui affiche l'état du document. Un document retiré affiche « Document retiré »." },
+      { title: "Entreprises, centres et utilisateurs", text: "Gestion des entreprises, des centres de formation et des utilisateurs, avec trois rôles (super administrateur, administrateur, utilisateur) et un périmètre d'accès pour chacun." },
+      { title: "Import CSV et Excel", text: "Ajout de nombreux apprenants en une seule fois à partir d'un fichier." },
+      { title: "Archivage sans risque", text: "Une suppression place d'abord l'élément dans les archives, où il reste restaurable pendant 30 jours. Passé ce délai, il est purgé automatiquement." },
+      { title: "Confort d'utilisation", text: "Mode clair et sombre, réinitialisation du mot de passe par e-mail, pages d'erreur dédiées, et messages clairs en cas de coupure ou de connexion lente." },
+    ],
+    howTo: [
+      { title: "Pour l'équipe", steps: ["Se connecter à la plateforme.", "Créer un certificat ou une attestation, ou importer une liste d'apprenants.", "Télécharger le QR code et l'ajouter au document.", "Suivre l'activité depuis la page des statistiques."] },
+      { title: "Pour une personne qui vérifie", steps: ["Scanner le QR code du document avec son téléphone.", "Lire l'état affiché : valide, bientôt expiré, expiré ou retiré."] },
+    ],
+    stack: [
+      { label: "Interface", value: "Next.js 16, React 19, TypeScript et Tailwind CSS, avec des graphiques Recharts" },
+      { label: "API", value: "FastAPI (Python) avec SQLAlchemy asynchrone et migrations Alembic" },
+      { label: "Base de données", value: "PostgreSQL, hébergée sur Neon" },
+      { label: "Connexion", value: "JWT dans un cookie HttpOnly, avec rôles et périmètres d'accès" },
+      { label: "Fichiers et e-mails", value: "Cloudinary pour les photos et logos, Resend pour les e-mails" },
+      { label: "Déploiement", value: "Render : un service pour l'API, un pour le site et une tâche planifiée pour la purge quotidienne" },
+    ],
+    color: { from: "#a3e635", to: "#4d9a12", solid: "#84cc16", rainbow: "#f45e2b" },
+  },
+  {
+    slug: "paig",
+    name: "PAIG",
+    alt: "PAIG, orchestrateur d'IA en mode vocal",
+    image: "/paig.jpg",
+    description:
+      "Orchestrateur d'IA : une assistante qui répond seule, ou qui s'appuie sur une équipe d'IA hiérarchisée pour les travaux précis, avec connexions à des outils externes et mode vocal.",
+    techs: ["Next.js", "FastApi", "PostgreSQL", "Git"],
+    kind: "Orchestrateur d'IA (Next.js + FastAPI)",
+    purpose:
+      "PAIG (Personal AI Guide) est une assistante d'IA personnelle. Par défaut, elle répond seule et en direct. Pour un travail précis, elle confie les tâches à une équipe d'IA organisée en départements, avec des managers et des workers, que l'on construit soi-même. Elle peut aussi utiliser des outils externes, mais demande l'accord de l'utilisateur avant toute action sensible.",
+    features: [
+      { title: "Conversation", text: "Discussion avec PAIG, historique des conversations rangé par date et recherche dans la barre latérale." },
+      { title: "Équipe d'IA hiérarchisée", text: "Création de l'équipe sous forme d'arbre : départements, managers et workers, chacun avec son rôle, ses compétences, ses instructions et son modèle d'IA." },
+      { title: "Vue « système solaire »", text: "Une vue animée où PAIG est le soleil, les départements sont en orbite, et chaque demande fait réagir les IA au travail en direct." },
+      { title: "Connexions à des outils (MCP)", text: "Branchement d'outils externes. Chaque IA n'a accès qu'aux outils autorisés, et les actions qui modifient quelque chose demandent l'accord de l'utilisateur." },
+      { title: "Mode vocal", text: "On parle à PAIG avec un mot d'éveil, « PAIG », détecté directement sur l'ordinateur, et elle répond à voix haute." },
+      { title: "Compétences importées", text: "Ajout de documents (Word, PDF, texte, code) aux compétences d'une IA de l'équipe." },
+      { title: "Fournisseurs d'IA au choix", text: "Chaque IA peut utiliser un fournisseur et un modèle différents. Les clés sont stockées chiffrées." },
+    ],
+    howTo: [
+      { title: "Au quotidien", steps: ["Créer son compte et se connecter.", "Écrire ou parler à PAIG dans la conversation.", "Autoriser ou refuser les actions sensibles quand elle le demande."] },
+      { title: "Pour configurer son équipe", steps: ["Ouvrir la page Équipe dans les paramètres.", "Ajouter des départements, des managers et des workers.", "Choisir pour chacun un fournisseur d'IA et un modèle, puis ajouter des compétences.", "Connecter des outils et choisir ceux que chaque IA peut utiliser."] },
+    ],
+    stack: [
+      { label: "Interface", value: "Next.js et React, avec un fond animé et une vue d'équipe interactive" },
+      { label: "API", value: "FastAPI (Python) avec SQLAlchemy asynchrone et migrations Alembic" },
+      { label: "Base de données", value: "PostgreSQL" },
+      { label: "Connexion", value: "JWT avec renouvellement des jetons, clés d'API personnelles et chiffrement AES-256-GCM des clés enregistrées" },
+      { label: "Outils", value: "Protocole MCP en HTTP ou SSE, avec OAuth, validation DNS et limitation du nombre de requêtes" },
+      { label: "Voix", value: "Détection du mot d'éveil avec Vosk, sur l'ordinateur et sans Internet" },
+      { label: "Déploiement", value: "Docker, avec une intégration continue prévue" },
+    ],
+    color: { from: "#a855f7", to: "#f43f5e", solid: "#a855f7", rainbow: "#ef4444" },
   },
 ]
 
