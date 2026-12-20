@@ -47,19 +47,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
 
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
 
-          <div className="mt-4 flex flex-wrap items-center gap-1.5">
-            <a
-              href={project.link.href}
-              target="_blank"
-              rel="noreferrer"
-              className="font-pixel relative z-20 rounded-full px-3 py-0.5 text-xs text-white transition-transform duration-300 hover:scale-105"
-              style={{ backgroundImage: projectGradient(project) }}
-            >
-              Visiter
-            </a>
-          </div>
-
-          <ul className="mt-2 flex flex-wrap gap-1.5">
+          <ul className="mt-4 flex flex-wrap items-center gap-1.5">
             {project.techs.map((tech) => (
               <li
                 key={tech}
@@ -68,6 +56,17 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
                 {tech}
               </li>
             ))}
+            <li className="ml-auto">
+              <a
+                href={project.link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="font-pixel relative z-20 inline-block rounded-full px-3 py-0.5 text-xs text-white transition-transform duration-300 hover:scale-105"
+                style={{ backgroundImage: projectGradient(project) }}
+              >
+                Visiter
+              </a>
+            </li>
           </ul>
         </div>
       </div>

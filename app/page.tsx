@@ -33,7 +33,7 @@ function SectionTitle({ children, sub }: { children: React.ReactNode; sub?: stri
 /** Grille de tuiles centrée : les lignes incomplètes restent équilibrées. */
 function TileGrid({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-wrap justify-center gap-4 [&>*]:w-full sm:[&>*]:w-[calc(50%-0.5rem)] lg:[&>*]:w-[calc(33.333%-0.67rem)]">
+    <div className="flex flex-wrap justify-center gap-3 [&>*]:w-full md:[&>*]:w-[calc(50%-0.375rem)] lg:[&>*]:w-[calc(33.333%-0.5rem)]">
       {children}
     </div>
   )
