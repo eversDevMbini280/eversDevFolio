@@ -282,3 +282,18 @@
 .type-caret.is-blinking { animation: caret-blink 1s steps(1) infinite; }
 @keyframes caret-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .type-caret.is-blinking { animation: none; } }
+
+/* Bouton : au survol, au clic et au focus clavier, il prend le dégradé du logo */
+.btn-brand {
+  transition: transform 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+.btn-brand:hover,
+.btn-brand:active,
+.btn-brand:focus-visible {
+  background-image: linear-gradient(90deg, #e830c8 0%, #b060d0 35%, #7090e0 68%, #20d0e0 100%);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 10px 30px -12px rgb(176 96 208 / 0.65);
+}
+.btn-brand:hover { transform: scale(1.03); }
+.btn-brand:active { transform: scale(0.98); }

@@ -102,7 +102,7 @@ export default function Portfolio() {
               </a>
               <a
                 href="#contact"
-                className="font-pixel inline-flex items-center rounded-full border border-border bg-background px-7 py-3 text-base transition-colors duration-300 hover:bg-secondary"
+                className="btn-brand font-pixel inline-flex items-center rounded-full border border-border bg-background px-7 py-3 text-base"
               >
                 Me Contacter
               </a>
@@ -187,7 +187,7 @@ export default function Portfolio() {
                   href="/cv-evers-darrell-mbini.pdf"
                   target="_blank"
                   rel="noreferrer"
-                  className="font-pixel group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-2.5 text-sm text-background transition-transform duration-300 hover:scale-[1.03]"
+                  className="btn-brand font-pixel group inline-flex items-center gap-2 rounded-full border border-transparent bg-foreground px-6 py-2.5 text-sm text-background"
                 >
                   <Download className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
                   Télécharger mon CV complet
@@ -249,7 +249,10 @@ export default function Portfolio() {
 
             {/* ---------------- IA (compétence à part) ---------------- */}
             <Reveal className="mt-24">
-              <h3 className="mb-6 text-2xl tracking-tight">Maîtrise de l&apos;IA</h3>
+              <p className="mb-10 text-center text-lg text-muted-foreground">
+                J&apos;utilise l&apos;intelligence artificielle au quotidien pour optimiser mon efficacité et ma productivité:
+              </p>
+              <h3 className="mb-6 text-2xl tracking-tight">Compétences IA</h3>
               <TileGrid>
                 <SingleTile logo="claude" />
                 <SingleTile logo="gemini" />
