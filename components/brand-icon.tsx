@@ -16,6 +16,7 @@ import {
   siPinterest,
   siPostgresql,
   siPython,
+  siQwen,
   siRailway,
   siRender,
   siSqlite,
@@ -48,6 +49,7 @@ const ICONS: Record<string, SimpleIcon> = {
   pinterest: siPinterest,
   claude: siClaudecode,
   gemini: siGooglegemini,
+  qwen: siQwen,
 }
 
 function isDark(hex: string) {
@@ -83,6 +85,7 @@ export const brandLabels: Record<string, string> = {
   claude: "Claude Code",
   gemini: "Gemini",
   codex: "Codex",
+  qwen: "Qwen",
 }
 
 export function BrandIcon({ name, className = "h-6 w-6" }: { name: string; className?: string }) {

@@ -12,6 +12,7 @@ import {
 import { ProjectsSection } from "@/components/projects-section"
 import { Reveal } from "@/components/reveal"
 import { SiteHeader } from "@/components/site-header"
+import { Typewriter } from "@/components/typewriter"
 import { FolderTile } from "@/components/folder-tile"
 import { Glows } from "@/components/glows"
 import { SingleTile } from "@/components/skill-cards"
@@ -33,7 +34,7 @@ function SectionTitle({ children, sub }: { children: React.ReactNode; sub?: stri
 /** Grille de tuiles centrée : les lignes incomplètes restent équilibrées. */
 function TileGrid({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-wrap justify-center gap-3 [&>*]:w-full md:[&>*]:w-[calc(50%-0.375rem)] lg:[&>*]:w-[calc(33.333%-0.5rem)]">
+    <div className="flex flex-wrap justify-start gap-3 [&>*]:w-full md:[&>*]:w-[calc(50%-0.375rem)] lg:[&>*]:w-[calc(33.333%-0.5rem)]">
       {children}
     </div>
   )
@@ -72,10 +73,10 @@ export default function Portfolio() {
               className="anim-fade-up text-balance text-5xl leading-[1.05] tracking-tight md:text-7xl"
               style={{ ["--delay" as string]: "80ms" }}
             >
-              Développeur BACKEND
+              <Typewriter text="Développeur BACKEND" startDelay={700} />
             </h1>
             <p
-              className="anim-fade-up mt-4 text-2xl text-muted-foreground"
+              className="anim-fade-up mt-5 font-pixel text-3xl text-foreground md:text-5xl"
               style={{ ["--delay" as string]: "160ms" }}
             >
               Evers Darrell MBINI
@@ -250,7 +251,10 @@ export default function Portfolio() {
             <Reveal className="mt-24">
               <h3 className="mb-6 text-2xl tracking-tight">Maîtrise de l&apos;IA</h3>
               <TileGrid>
-                <FolderTile title="Outils d'IA : Claude Code, Gemini, Codex" items={["claude", "gemini", "codex"]} description="Les outils d'IA que j'utilise pour développer." />
+                <SingleTile logo="claude" />
+                <SingleTile logo="gemini" />
+                <SingleTile logo="codex" />
+                <SingleTile logo="qwen" />
               </TileGrid>
             </Reveal>
           </div>

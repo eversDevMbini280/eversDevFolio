@@ -31,6 +31,7 @@ export const LEVELS: Record<string, Level> = {
   claude: "Intermédiaire",
   gemini: "Intermédiaire",
   codex: "Intermédiaire",
+  qwen: "Intermédiaire",
 }
 
 /** Barre de progression rouge → vert. */

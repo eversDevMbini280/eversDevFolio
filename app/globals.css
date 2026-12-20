@@ -269,3 +269,16 @@
 @media (prefers-reduced-motion: reduce) {
   .ios-folder { animation: none; }
 }
+
+/* Curseur de la machine à écrire */
+.type-caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.9em;
+  margin-left: 0.08em;
+  vertical-align: -0.08em;
+  background: linear-gradient(180deg, #e830c8, #20d0e0);
+}
+.type-caret.is-blinking { animation: caret-blink 1s steps(1) infinite; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .type-caret.is-blinking { animation: none; } }
