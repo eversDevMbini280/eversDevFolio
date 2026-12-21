@@ -18,6 +18,7 @@ import { DesignGallery } from "@/components/design-gallery"
 import { FolderTile } from "@/components/folder-tile"
 import { Glows } from "@/components/glows"
 import { SingleTile } from "@/components/skill-cards"
+import { MusicPlayer } from "@/components/music-player"
 import { projectGradient, projects } from "@/lib/projects"
 
 /* ------------------------------------------------------------------ */
@@ -134,25 +135,8 @@ export default function Portfolio() {
               </div>
             </div>
 
-            {/* Ligne arc-en-ciel unique : la couleur sous chaque nom est celle du projet */}
-            <div className="mx-auto mt-8 max-w-xl">
-              <div
-                className="grade-bar"
-                style={{
-                  backgroundImage: "linear-gradient(90deg, #22c55e 0%, #a3e635 25%, #f59e0b 50%, #f76b1e 75%, #ef4444 100%)",
-                  transitionDelay: "400ms",
-                }}
-              />
-              <p
-                className="mx-auto mt-3 w-fit bg-clip-text text-center text-base font-medium tracking-wide text-transparent sm:text-lg"
-                style={{
-                  backgroundImage: "linear-gradient(90deg, #22c55e 0%, #a3e635 25%, #f59e0b 50%, #f76b1e 75%, #ef4444 100%)",
-                  WebkitBackgroundClip: "text",
-                }}
-              >
-                MUPUNU InformatiX
-              </p>
-            </div>
+            {/* Lecteur : carrousel de pochettes, ligne dégradée = barre de progression, MUPUNU InformatiX, contrôles */}
+            <MusicPlayer />
           </Reveal>
         </section>
 
