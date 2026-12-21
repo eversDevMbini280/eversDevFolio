@@ -8,6 +8,8 @@ export type Track = {
   artiste: string
   videoId: string
   debut: number
+  /** URL d'une pochette choisie à la main (facultatif) : prioritaire sur la recherche automatique. */
+  pochette?: string
 }
 
 /** Durée de chaque extrait, en secondes. */

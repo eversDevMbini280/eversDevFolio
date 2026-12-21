@@ -58,28 +58,30 @@ const fmt = (s: number) => {
   return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, "0")}`
 }
 
-/** Pochette : miniature HD, repli sur la version standard (dont on masque les bandes noires). */
-function Cover({ videoId, alt, className = "" }: { videoId: string; alt: string; className?: string }) {
-  const [hd, setHd] = useState(true)
+/** Pochette : vraie pochette d'album si trouvée, sinon miniature YouTube (HD, puis standard sans bandes noires). */
+function Cover({ videoId, src, alt, className = "" }: { videoId: string; src?: string | null; alt: string; className?: string }) {
+  const [step, setStep] = useState<0 | 1 | 2>(src ? 0 : 1)
+  const url = step === 0 && src ? src : coverUrl(videoId, step === 1)
+  const fallback = () => setStep((s) => (s < 2 ? ((s + 1) as 1 | 2) : s))
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={coverUrl(videoId, hd)}
+      src={url}
       alt={alt}
       draggable={false}
       loading="lazy"
-      onError={() => setHd(false)}
+      onError={fallback}
       onLoad={(e) => {
         // YouTube renvoie une image grise de 120 px quand la version HD n'existe pas.
-        if (hd && e.currentTarget.naturalWidth <= 120) setHd(false)
+        if (step === 1 && e.currentTarget.naturalWidth <= 120) fallback()
       }}
-      className={`h-full w-full select-none object-cover text-[0px] ${hd ? "" : "scale-[1.34]"} ${className}`}
+      className={`h-full w-full select-none object-cover text-[0px] ${step === 2 ? "scale-[1.34]" : ""} ${className}`}
     />
   )
 }
 
 /** Disque vinyle : sillons, reflet et étiquette centrale avec la pochette. */
-function Vinyl({ videoId, out, spinning }: { videoId: string; out: boolean; spinning: boolean }) {
+function Vinyl({ videoId, src, out, spinning }: { videoId: string; src?: string | null; out: boolean; spinning: boolean }) {
   return (
     <div
       aria-hidden
@@ -99,7 +101,7 @@ function Vinyl({ videoId, out, spinning }: { videoId: string; out: boolean; spin
           style={{ background: "conic-gradient(from 30deg, transparent 0 20%, rgba(255,255,255,0.12) 25%, transparent 32% 70%, rgba(255,255,255,0.08) 75%, transparent 82%)" }}
         />
         <div className="absolute left-1/2 top-1/2 h-[36%] w-[36%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-2 border-white/80">
-          <Cover videoId={videoId} alt="" />
+          <Cover videoId={videoId} src={src} alt="" />
           <span className="absolute left-1/2 top-1/2 h-[14%] w-[14%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-900" />
         </div>
       </div>
@@ -132,7 +134,7 @@ function Waves({ playing, mirror = false }: { playing: boolean; mirror?: boolean
 /* Lecteur                                                             */
 /* ------------------------------------------------------------------ */
 
-export function MusicPlayer() {
+export function MusicPlayer({ covers = [] }: { covers?: (string | null)[] }) {
   const [index, setIndex] = useState(0)
   const [started, setStarted] = useState(false) // vrai après le tout premier Play
   const [playing, setPlaying] = useState(false)
@@ -366,9 +368,9 @@ export function MusicPlayer() {
               }}
             >
               <div className="relative aspect-square">
-                {active && <Vinyl videoId={t.videoId} out={started && !switching} spinning={playing && !switching} />}
+                {active && <Vinyl videoId={t.videoId} src={covers[i]} out={started && !switching} spinning={playing && !switching} />}
                 <div className="relative h-full w-full overflow-hidden rounded-xl bg-neutral-800 shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
-                  <Cover videoId={t.videoId} alt={`Pochette de ${t.titre}`} />
+                  <Cover videoId={t.videoId} src={covers[i]} alt={`Pochette de ${t.titre}`} />
                 </div>
               </div>
               <div className="mt-2.5 px-1 text-center">
@@ -501,7 +503,7 @@ export function MusicPlayer() {
           aria-label="Revenir au lecteur"
         >
           <span className="vinyl-spin block h-9 w-9 overflow-hidden rounded-full" style={{ animationPlayState: playing ? "running" : "paused" }}>
-            <Cover videoId={track.videoId} alt="" />
+            <Cover key={track.videoId} videoId={track.videoId} src={covers[index]} alt="" />
           </span>
           <span className="max-w-[9rem] truncate text-sm">{track.titre}</span>
         </button>
