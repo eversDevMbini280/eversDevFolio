@@ -490,7 +490,7 @@ export function MusicPlayer() {
 
       {/* Mini lecteur flottant quand on fait défiler la page */}
       <div
-        className={`fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-full py-1.5 pl-1.5 pr-2 transition-all duration-300 ${GLASS} ${
+        className={`relative -z-20 fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-full py-1.5 pl-1.5 pr-2 transition-all duration-300 ${GLASS} ${
           started && !inView ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
         }`}
       >
