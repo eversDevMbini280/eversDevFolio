@@ -1,17 +1,16 @@
 /**
  * Playlist du lecteur de la page d'accueil.
  * Le son est joué par le lecteur YouTube intégré (visible, comme l'exigent les règles de YouTube).
- * `debut` : seconde de la vidéo où commence l'extrait de 59 s (0 = début de la vidéo).
+ * `debut` : seconde de la vidéo où commence la lecture (0 = début ; utile pour sauter une intro).
  */
 export type Track = {
   titre: string
   artiste: string
   videoId: string
   debut: number
+  /** URL d'une pochette choisie à la main (facultatif) : prioritaire sur la recherche automatique. */
+  pochette?: string
 }
-
-/** Durée de chaque extrait, en secondes. */
-export const CLIP_SECONDS = 59
 
 export const tracks: Track[] = [
   { titre: "The Rumbling", artiste: "SiM", videoId: "OBqw818mQ1E", debut: 0 },

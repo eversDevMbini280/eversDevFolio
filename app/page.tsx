@@ -19,6 +19,8 @@ import { FolderTile } from "@/components/folder-tile"
 import { Glows } from "@/components/glows"
 import { SingleTile } from "@/components/skill-cards"
 import { MusicPlayer } from "@/components/music-player"
+import { getCovers } from "@/lib/covers"
+import { tracks } from "@/lib/tracks"
 import { projectGradient, projects } from "@/lib/projects"
 
 /* ------------------------------------------------------------------ */
@@ -47,7 +49,8 @@ function TileGrid({ children }: { children: React.ReactNode }) {
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
 
-export default function Portfolio() {
+export default async function Portfolio() {
+  const covers = await getCovers(tracks)
   return (
     <div className="min-h-screen">
       <SiteHeader />
@@ -136,7 +139,7 @@ export default function Portfolio() {
             </div>
 
             {/* Lecteur : carrousel de pochettes, ligne dégradée = barre de progression, MUPUNU InformatiX, contrôles */}
-            <MusicPlayer />
+            <MusicPlayer covers={covers} />
           </Reveal>
         </section>
 

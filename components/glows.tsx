@@ -24,7 +24,7 @@ const SPOTS: Record<string, { c: string; cls: string; delay: string }[]> = {
 
 export function Glows({ variant = "a" }: { variant?: "a" | "b" | "tall" }) {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-background">
       <SpacetimeGrid />
       {SPOTS[variant].map((spot, i) => (
         <div

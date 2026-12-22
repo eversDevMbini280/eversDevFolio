@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { ChevronLeft, ChevronRight, Pause, Play, Repeat, Repeat1, SkipBack, SkipForward } from "lucide-react"
-import { CLIP_SECONDS, coverUrl, tracks } from "@/lib/tracks"
+import { coverUrl, tracks } from "@/lib/tracks"
 
 /* ------------------------------------------------------------------ */
 /* API YouTube (chargée une seule fois, à l'approche de la section)   */
@@ -13,6 +13,7 @@ type YTPlayer = {
   pauseVideo: () => void
   seekTo: (s: number, allowSeekAhead: boolean) => void
   getCurrentTime: () => number
+  getDuration: () => number
   loadVideoById: (o: { videoId: string; startSeconds?: number }) => void
   cueVideoById: (o: { videoId: string; startSeconds?: number }) => void
   destroy: () => void
@@ -58,28 +59,30 @@ const fmt = (s: number) => {
   return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, "0")}`
 }
 
-/** Pochette : miniature HD, repli sur la version standard (dont on masque les bandes noires). */
-function Cover({ videoId, alt, className = "" }: { videoId: string; alt: string; className?: string }) {
-  const [hd, setHd] = useState(true)
+/** Pochette : vraie pochette d'album si trouvée, sinon miniature YouTube (HD, puis standard sans bandes noires). */
+function Cover({ videoId, src, alt, className = "" }: { videoId: string; src?: string | null; alt: string; className?: string }) {
+  const [step, setStep] = useState<0 | 1 | 2>(src ? 0 : 1)
+  const url = step === 0 && src ? src : coverUrl(videoId, step === 1)
+  const fallback = () => setStep((s) => (s < 2 ? ((s + 1) as 1 | 2) : s))
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={coverUrl(videoId, hd)}
+      src={url}
       alt={alt}
       draggable={false}
       loading="lazy"
-      onError={() => setHd(false)}
+      onError={fallback}
       onLoad={(e) => {
         // YouTube renvoie une image grise de 120 px quand la version HD n'existe pas.
-        if (hd && e.currentTarget.naturalWidth <= 120) setHd(false)
+        if (step === 1 && e.currentTarget.naturalWidth <= 120) fallback()
       }}
-      className={`h-full w-full select-none object-cover text-[0px] ${hd ? "" : "scale-[1.34]"} ${className}`}
+      className={`h-full w-full select-none object-cover text-[0px] ${step === 2 ? "scale-[1.34]" : ""} ${className}`}
     />
   )
 }
 
 /** Disque vinyle : sillons, reflet et étiquette centrale avec la pochette. */
-function Vinyl({ videoId, out, spinning }: { videoId: string; out: boolean; spinning: boolean }) {
+function Vinyl({ videoId, src, out, spinning }: { videoId: string; src?: string | null; out: boolean; spinning: boolean }) {
   return (
     <div
       aria-hidden
@@ -99,7 +102,7 @@ function Vinyl({ videoId, out, spinning }: { videoId: string; out: boolean; spin
           style={{ background: "conic-gradient(from 30deg, transparent 0 20%, rgba(255,255,255,0.12) 25%, transparent 32% 70%, rgba(255,255,255,0.08) 75%, transparent 82%)" }}
         />
         <div className="absolute left-1/2 top-1/2 h-[36%] w-[36%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full border-2 border-white/80">
-          <Cover videoId={videoId} alt="" />
+          <Cover videoId={videoId} src={src} alt="" />
           <span className="absolute left-1/2 top-1/2 h-[14%] w-[14%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-neutral-900" />
         </div>
       </div>
@@ -132,11 +135,12 @@ function Waves({ playing, mirror = false }: { playing: boolean; mirror?: boolean
 /* Lecteur                                                             */
 /* ------------------------------------------------------------------ */
 
-export function MusicPlayer() {
+export function MusicPlayer({ covers = [] }: { covers?: (string | null)[] }) {
   const [index, setIndex] = useState(0)
   const [started, setStarted] = useState(false) // vrai après le tout premier Play
   const [playing, setPlaying] = useState(false)
   const [elapsed, setElapsed] = useState(0)
+  const [duration, setDuration] = useState(0)
   const [repeat, setRepeat] = useState<RepeatMode>("off")
   const [switching, setSwitching] = useState(false)
   const [loadPlayer, setLoadPlayer] = useState(false)
@@ -184,6 +188,7 @@ export function MusicPlayer() {
       setIndex(next)
       indexRef.current = next
       setElapsed(0)
+      setDuration(0)
       setSwitching(true)
       window.setTimeout(() => setSwitching(false), 450)
       const p = playerRef.current
@@ -194,7 +199,7 @@ export function MusicPlayer() {
     [playTrack],
   )
 
-  /** Fin d'un extrait (59 s) ou de la vidéo : applique le mode de répétition. */
+  /** Fin du morceau : applique le mode de répétition. */
   const handleEnd = useCallback(() => {
     const now = Date.now()
     if (now - endingRef.current < 1000) return
@@ -258,18 +263,19 @@ export function MusicPlayer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loadPlayer])
 
-  /* Avancement de la barre + coupure à 59 s. */
+  /* Avancement de la barre (morceau complet ; la fin est signalée par YouTube). */
   useEffect(() => {
     if (!playing) return
     const id = window.setInterval(() => {
       const p = playerRef.current
       if (!p) return
-      const el = p.getCurrentTime() - startOf(indexRef.current)
-      setElapsed(Math.min(Math.max(el, 0), CLIP_SECONDS))
-      if (el >= CLIP_SECONDS) handleEnd()
+      const start = startOf(indexRef.current)
+      const total = Math.max(p.getDuration() - start, 0)
+      if (total) setDuration(total)
+      setElapsed(Math.min(Math.max(p.getCurrentTime() - start, 0), total || Infinity))
     }, 250)
     return () => window.clearInterval(id)
-  }, [playing, handleEnd])
+  }, [playing])
 
   const togglePlay = () => {
     const p = playerRef.current
@@ -298,8 +304,9 @@ export function MusicPlayer() {
   const seekTo = (clientX: number, rect: DOMRect) => {
     if (!startedRef.current || !playerRef.current) return
     const f = Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1)
-    playerRef.current.seekTo(startOf(index) + f * CLIP_SECONDS, true)
-    setElapsed(f * CLIP_SECONDS)
+    if (!duration) return
+    playerRef.current.seekTo(startOf(index) + f * duration, true)
+    setElapsed(f * duration)
   }
 
   /** Distance circulaire la plus courte entre une carte et la carte active. */
@@ -311,7 +318,7 @@ export function MusicPlayer() {
   }
 
   const track = tracks[index]
-  const progress = (elapsed / CLIP_SECONDS) * 100
+  const progress = duration ? Math.min((elapsed / duration) * 100, 100) : 0
   const repeatLabel = { off: "Répétition désactivée", all: "Tout répéter", one: "Répéter ce morceau" }[repeat]
 
   return (
@@ -366,9 +373,9 @@ export function MusicPlayer() {
               }}
             >
               <div className="relative aspect-square">
-                {active && <Vinyl videoId={t.videoId} out={started && !switching} spinning={playing && !switching} />}
+                {active && <Vinyl videoId={t.videoId} src={covers[i]} out={started && !switching} spinning={playing && !switching} />}
                 <div className="relative h-full w-full overflow-hidden rounded-xl bg-neutral-800 shadow-[0_10px_30px_rgba(0,0,0,0.35)]">
-                  <Cover videoId={t.videoId} alt={`Pochette de ${t.titre}`} />
+                  <Cover videoId={t.videoId} src={covers[i]} alt={`Pochette de ${t.titre}`} />
                 </div>
               </div>
               <div className="mt-2.5 px-1 text-center">
@@ -401,9 +408,9 @@ export function MusicPlayer() {
       <div className="mx-auto mt-6 max-w-xl">
         <div
           role="slider"
-          aria-label="Position dans l'extrait"
+          aria-label="Position dans le morceau"
           aria-valuemin={0}
-          aria-valuemax={CLIP_SECONDS}
+          aria-valuemax={Math.round(duration)}
           aria-valuenow={Math.round(elapsed)}
           tabIndex={0}
           onClick={(e) => seekTo(e.clientX, e.currentTarget.getBoundingClientRect())}
@@ -412,7 +419,8 @@ export function MusicPlayer() {
             if (!p || !started) return
             const d = e.key === "ArrowRight" ? 5 : e.key === "ArrowLeft" ? -5 : 0
             if (!d) return
-            const v = Math.min(Math.max(elapsed + d, 0), CLIP_SECONDS)
+            if (!duration) return
+            const v = Math.min(Math.max(elapsed + d, 0), duration)
             p.seekTo(startOf(index) + v, true)
             setElapsed(v)
           }}
@@ -432,7 +440,7 @@ export function MusicPlayer() {
         </div>
         <div className="tabular mt-1 flex justify-between text-xs text-muted-foreground">
           <span>{fmt(elapsed)}</span>
-          <span>{fmt(CLIP_SECONDS)}</span>
+          <span>{duration ? fmt(duration) : "--:--"}</span>
         </div>
 
         <p
@@ -453,7 +461,7 @@ export function MusicPlayer() {
             type="button"
             aria-label={playing ? "Pause" : "Lecture"}
             onClick={togglePlay}
-            className="rounded-full bg-foreground p-3.5 text-background transition-transform hover:scale-105"
+            className="rounded-full bg-foreground p-3.5 text-background dark:text-black transition-transform hover:scale-105"
           >
             {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 translate-x-[1px]" />}
           </button>
@@ -479,12 +487,13 @@ export function MusicPlayer() {
           <Waves playing={playing} mirror />
         </div>
 
+        <p className="mt-2 text-center text-xs text-muted-foreground">Lecture via YouTube</p>
+
         {/* Lecteur YouTube : visible, comme l'exigent les règles de YouTube */}
-        <div className="mt-8 flex flex-col items-center">
-          <div className={`h-[200px] w-[200px] overflow-hidden rounded-2xl ${GLASS}`}>
+        <div className="relative h-0">
+          <div className={`absolute left-1/2 top-0 -z-20 h-[200px] w-[200px] -translate-x-1/2 overflow-hidden rounded-2xl ${GLASS}`}>
             <div ref={hostRef} className="h-full w-full" />
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">Lecture via YouTube · extraits de 59 s</p>
         </div>
       </div>
 
@@ -501,7 +510,7 @@ export function MusicPlayer() {
           aria-label="Revenir au lecteur"
         >
           <span className="vinyl-spin block h-9 w-9 overflow-hidden rounded-full" style={{ animationPlayState: playing ? "running" : "paused" }}>
-            <Cover videoId={track.videoId} alt="" />
+            <Cover key={track.videoId} videoId={track.videoId} src={covers[index]} alt="" />
           </span>
           <span className="max-w-[9rem] truncate text-sm">{track.titre}</span>
         </button>
@@ -509,7 +518,7 @@ export function MusicPlayer() {
           type="button"
           aria-label={playing ? "Pause" : "Lecture"}
           onClick={togglePlay}
-          className="rounded-full bg-foreground p-2 text-background"
+          className="rounded-full bg-foreground p-2 text-background dark:text-black"
         >
           {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
         </button>
