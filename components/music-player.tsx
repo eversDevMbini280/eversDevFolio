@@ -463,7 +463,7 @@ export function MusicPlayer({ covers = [] }: { covers?: (string | null)[] }) {
             onClick={togglePlay}
             className="rounded-full bg-foreground p-3.5 text-background dark:text-black transition-transform hover:scale-105"
           >
-            {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 translate-x-[1px]" />}
+            {playing ? <Pause className="h-5 w-5 fill-current" /> : <Play className="h-5 w-5 translate-x-[1px] fill-current" />}
           </button>
           <button
             type="button"
@@ -520,7 +520,7 @@ export function MusicPlayer({ covers = [] }: { covers?: (string | null)[] }) {
           onClick={togglePlay}
           className="rounded-full bg-foreground p-2 text-background dark:text-black"
         >
-          {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+          {playing ? <Pause className="h-4 w-4 fill-current" /> : <Play className="h-4 w-4 fill-current" />}
         </button>
       </div>
     </div>
