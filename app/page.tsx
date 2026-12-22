@@ -156,7 +156,7 @@ export default async function Portfolio() {
                 la modélisation de bases de données en utilisant MCD/MLD.
                 <br />
                 Passionné par le développement back-end, je me spécialise dans la création d&apos;API REST et RESTful, la
-                gestion de bases de données. Bien que débutant dans le domaine, ma motivation et ma capacité d&apos;apprentissage
+                gestion de bases de données. Ma motivation et ma capacité d&apos;apprentissage
                 rapide me permettent de relever des défis techniques complexes.
               </p>
               <p>
