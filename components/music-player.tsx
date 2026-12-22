@@ -489,7 +489,7 @@ export function MusicPlayer({ covers = [] }: { covers?: (string | null)[] }) {
 
         {/* Lecteur YouTube : visible, comme l'exigent les règles de YouTube */}
         <div className="mt-8 flex flex-col items-center">
-          <div className={`h-[200px] w-[200px] overflow-hidden rounded-2xl ${GLASS}`}>
+          <div className={`relative -z-20 h-[200px] w-[200px] overflow-hidden rounded-2xl ${GLASS}`}>
             <div ref={hostRef} className="h-full w-full" />
           </div>
           <p className="mt-2 text-xs text-muted-foreground">Lecture via YouTube</p>
