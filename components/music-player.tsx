@@ -1,84 +1,17 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 import { ChevronLeft, ChevronRight, Pause, Play, Repeat, Repeat1, SkipBack, SkipForward } from "lucide-react"
-import { coverUrl, tracks } from "@/lib/tracks"
+import { tracks } from "@/lib/tracks"
+import { Cover, GLASS, N, useMusic } from "@/components/music-provider"
 
-/* ------------------------------------------------------------------ */
-/* API YouTube (chargée une seule fois, à l'approche de la section)   */
-/* ------------------------------------------------------------------ */
-
-type YTPlayer = {
-  playVideo: () => void
-  pauseVideo: () => void
-  seekTo: (s: number, allowSeekAhead: boolean) => void
-  getCurrentTime: () => number
-  getDuration: () => number
-  loadVideoById: (o: { videoId: string; startSeconds?: number }) => void
-  cueVideoById: (o: { videoId: string; startSeconds?: number }) => void
-  destroy: () => void
-}
-
-declare global {
-  interface Window {
-    YT?: { Player: new (el: HTMLElement, opts: unknown) => YTPlayer }
-    onYouTubeIframeAPIReady?: () => void
-  }
-}
-
-let apiPromise: Promise<void> | null = null
-function loadYouTubeApi() {
-  if (apiPromise) return apiPromise
-  apiPromise = new Promise((resolve) => {
-    if (window.YT?.Player) return resolve()
-    const previous = window.onYouTubeIframeAPIReady
-    window.onYouTubeIframeAPIReady = () => {
-      previous?.()
-      resolve()
-    }
-    const s = document.createElement("script")
-    s.src = "https://www.youtube.com/iframe_api"
-    s.async = true
-    document.head.appendChild(s)
-  })
-  return apiPromise
-}
-
-/* ------------------------------------------------------------------ */
-/* Petits éléments visuels                                             */
-/* ------------------------------------------------------------------ */
+/* Interface du lecteur (page d'accueil). La lecture elle-même est gérée par MusicProvider, dans le layout. */
 
 const GRADIENT = "linear-gradient(90deg, #22c55e 0%, #a3e635 25%, #f59e0b 50%, #f76b1e 75%, #ef4444 100%)"
-const GLASS = "border border-white/20 bg-card/40 shadow-soft backdrop-blur-xl dark:border-white/10"
-const N = tracks.length
-
-type RepeatMode = "off" | "all" | "one"
 
 const fmt = (s: number) => {
   const v = Math.max(0, Math.floor(s))
   return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, "0")}`
-}
-
-/** Pochette : vraie pochette d'album si trouvée, sinon miniature YouTube (HD, puis standard sans bandes noires). */
-function Cover({ videoId, src, alt, className = "" }: { videoId: string; src?: string | null; alt: string; className?: string }) {
-  const [step, setStep] = useState<0 | 1 | 2>(src ? 0 : 1)
-  const url = step === 0 && src ? src : coverUrl(videoId, step === 1)
-  const fallback = () => setStep((s) => (s < 2 ? ((s + 1) as 1 | 2) : s))
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={url}
-      alt={alt}
-      draggable={false}
-      loading="lazy"
-      onError={fallback}
-      onLoad={(e) => {
-        // YouTube renvoie une image grise de 120 px quand la version HD n'existe pas.
-        if (step === 1 && e.currentTarget.naturalWidth <= 120) fallback()
-      }}
-      className={`h-full w-full select-none object-cover text-[0px] ${step === 2 ? "scale-[1.34]" : ""} ${className}`}
-    />
-  )
 }
 
 /** Disque vinyle : sillons, reflet et étiquette centrale avec la pochette. */
@@ -135,179 +68,28 @@ function Waves({ playing, mirror = false }: { playing: boolean; mirror?: boolean
 /* Lecteur                                                             */
 /* ------------------------------------------------------------------ */
 
-export function MusicPlayer({ covers = [] }: { covers?: (string | null)[] }) {
-  const [index, setIndex] = useState(0)
-  const [started, setStarted] = useState(false) // vrai après le tout premier Play
-  const [playing, setPlaying] = useState(false)
-  const [elapsed, setElapsed] = useState(0)
-  const [duration, setDuration] = useState(0)
-  const [repeat, setRepeat] = useState<RepeatMode>("off")
-  const [switching, setSwitching] = useState(false)
-  const [loadPlayer, setLoadPlayer] = useState(false)
-  const [inView, setInView] = useState(true)
+export function MusicPlayer() {
+  const { covers, index, started, playing, elapsed, duration, repeat, switching, select, togglePlay, prev, cycleRepeat, seekFraction, seekBy, requestLoad, setHomeInView } =
+    useMusic()
 
   const sectionRef = useRef<HTMLDivElement>(null)
-  const hostRef = useRef<HTMLDivElement>(null)
-  const playerRef = useRef<YTPlayer | null>(null)
-  const readyRef = useRef(false)
-  const pendingPlayRef = useRef(false)
-  const indexRef = useRef(0)
-  const startedRef = useRef(false)
-  const repeatRef = useRef<RepeatMode>("off")
-  const endingRef = useRef(0)
   const pointerX = useRef<number | null>(null)
   const swipedRef = useRef(false)
 
-  indexRef.current = index
-  repeatRef.current = repeat
-
-  const startOf = (i: number) => tracks[i].debut
-
-  /* Charge le lecteur YouTube quand la section approche de l'écran ; suit sa visibilité. */
+  /* Prépare le lecteur YouTube quand la section approche ; indique si elle est à l'écran (pour la bulle). */
   useEffect(() => {
     const el = sectionRef.current
     if (!el) return
-    const near = new IntersectionObserver(([e]) => e.isIntersecting && setLoadPlayer(true), { rootMargin: "600px" })
-    const vis = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.15 })
+    const near = new IntersectionObserver(([e]) => e.isIntersecting && requestLoad(), { rootMargin: "600px" })
+    const vis = new IntersectionObserver(([e]) => setHomeInView(e.isIntersecting), { threshold: 0.15 })
     near.observe(el)
     vis.observe(el)
     return () => {
       near.disconnect()
       vis.disconnect()
+      setHomeInView(false)
     }
-  }, [])
-
-  const playTrack = useCallback((i: number) => {
-    playerRef.current?.loadVideoById({ videoId: tracks[i].videoId, startSeconds: startOf(i) })
-  }, [])
-
-  /** Change de morceau : animation du disque, puis lecture auto si la musique a déjà été lancée. */
-  const select = useCallback(
-    (i: number) => {
-      const next = ((i % N) + N) % N
-      setIndex(next)
-      indexRef.current = next
-      setElapsed(0)
-      setDuration(0)
-      setSwitching(true)
-      window.setTimeout(() => setSwitching(false), 450)
-      const p = playerRef.current
-      if (!p || !readyRef.current) return
-      if (startedRef.current) playTrack(next)
-      else p.cueVideoById({ videoId: tracks[next].videoId, startSeconds: startOf(next) })
-    },
-    [playTrack],
-  )
-
-  /** Fin du morceau : applique le mode de répétition. */
-  const handleEnd = useCallback(() => {
-    const now = Date.now()
-    if (now - endingRef.current < 1000) return
-    endingRef.current = now
-    const p = playerRef.current
-    const i = indexRef.current
-    if (!p) return
-    if (repeatRef.current === "one") {
-      p.seekTo(startOf(i), true)
-      p.playVideo()
-      setElapsed(0)
-    } else if (i < N - 1 || repeatRef.current === "all") {
-      select(i + 1)
-    } else {
-      p.pauseVideo()
-      p.seekTo(startOf(i), true)
-      setPlaying(false)
-      setElapsed(0)
-    }
-  }, [select])
-
-  /* Création du lecteur YouTube (vidéo préparée, jamais lancée sans clic). */
-  useEffect(() => {
-    if (!loadPlayer || !hostRef.current) return
-    let cancelled = false
-    loadYouTubeApi().then(() => {
-      if (cancelled || !hostRef.current || !window.YT) return
-      const i = indexRef.current
-      playerRef.current = new window.YT.Player(hostRef.current, {
-        width: 200,
-        height: 200,
-        videoId: tracks[i].videoId,
-        playerVars: { start: startOf(i), playsinline: 1, rel: 0, controls: 1 },
-        events: {
-          onReady: () => {
-            readyRef.current = true
-            if (pendingPlayRef.current) {
-              pendingPlayRef.current = false
-              playerRef.current?.playVideo()
-            }
-          },
-          onStateChange: (e: { data: number }) => {
-            if (e.data === 1) {
-              setPlaying(true)
-              if (!startedRef.current) {
-                startedRef.current = true
-                setStarted(true)
-              }
-            } else if (e.data === 2) setPlaying(false)
-            else if (e.data === 0) handleEnd()
-          },
-        },
-      })
-    })
-    return () => {
-      cancelled = true
-      playerRef.current?.destroy()
-      playerRef.current = null
-      readyRef.current = false
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loadPlayer])
-
-  /* Avancement de la barre (morceau complet ; la fin est signalée par YouTube). */
-  useEffect(() => {
-    if (!playing) return
-    const id = window.setInterval(() => {
-      const p = playerRef.current
-      if (!p) return
-      const start = startOf(indexRef.current)
-      const total = Math.max(p.getDuration() - start, 0)
-      if (total) setDuration(total)
-      setElapsed(Math.min(Math.max(p.getCurrentTime() - start, 0), total || Infinity))
-    }, 250)
-    return () => window.clearInterval(id)
-  }, [playing])
-
-  const togglePlay = () => {
-    const p = playerRef.current
-    if (!startedRef.current) {
-      startedRef.current = true
-      setStarted(true)
-    }
-    if (!p || !readyRef.current) {
-      pendingPlayRef.current = true
-      setLoadPlayer(true)
-      return
-    }
-    if (playing) p.pauseVideo()
-    else p.playVideo()
-  }
-
-  const prev = () => {
-    if (started && elapsed > 3) {
-      playerRef.current?.seekTo(startOf(index), true)
-      setElapsed(0)
-    } else select(index - 1)
-  }
-
-  const cycleRepeat = () => setRepeat((r) => (r === "off" ? "all" : r === "all" ? "one" : "off"))
-
-  const seekTo = (clientX: number, rect: DOMRect) => {
-    if (!startedRef.current || !playerRef.current) return
-    const f = Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1)
-    if (!duration) return
-    playerRef.current.seekTo(startOf(index) + f * duration, true)
-    setElapsed(f * duration)
-  }
+  }, [requestLoad, setHomeInView])
 
   /** Distance circulaire la plus courte entre une carte et la carte active. */
   const offsetOf = (i: number) => {
@@ -317,12 +99,11 @@ export function MusicPlayer({ covers = [] }: { covers?: (string | null)[] }) {
     return o
   }
 
-  const track = tracks[index]
   const progress = duration ? Math.min((elapsed / duration) * 100, 100) : 0
   const repeatLabel = { off: "Répétition désactivée", all: "Tout répéter", one: "Répéter ce morceau" }[repeat]
 
   return (
-    <div ref={sectionRef} className="mx-auto mt-10 max-w-3xl">
+    <div ref={sectionRef} id="lecteur-musique" className="mx-auto mt-10 max-w-3xl scroll-mt-24">
       {/* Carrousel de pochettes */}
       <div
         role="region"
@@ -413,16 +194,13 @@ export function MusicPlayer({ covers = [] }: { covers?: (string | null)[] }) {
           aria-valuemax={Math.round(duration)}
           aria-valuenow={Math.round(elapsed)}
           tabIndex={0}
-          onClick={(e) => seekTo(e.clientX, e.currentTarget.getBoundingClientRect())}
+          onClick={(e) => {
+            const r = e.currentTarget.getBoundingClientRect()
+            seekFraction((e.clientX - r.left) / r.width)
+          }}
           onKeyDown={(e) => {
-            const p = playerRef.current
-            if (!p || !started) return
-            const d = e.key === "ArrowRight" ? 5 : e.key === "ArrowLeft" ? -5 : 0
-            if (!d) return
-            if (!duration) return
-            const v = Math.min(Math.max(elapsed + d, 0), duration)
-            p.seekTo(startOf(index) + v, true)
-            setElapsed(v)
+            if (e.key === "ArrowRight") seekBy(5)
+            if (e.key === "ArrowLeft") seekBy(-5)
           }}
           className="group relative h-4 cursor-pointer outline-none"
         >
@@ -488,40 +266,6 @@ export function MusicPlayer({ covers = [] }: { covers?: (string | null)[] }) {
         </div>
 
         <p className="mt-2 text-center text-xs text-muted-foreground">Lecture via YouTube</p>
-
-        {/* Lecteur YouTube : visible, comme l'exigent les règles de YouTube */}
-        <div className="relative h-0">
-          <div className={`absolute left-1/2 top-0 -z-20 h-[200px] w-[200px] -translate-x-1/2 overflow-hidden rounded-2xl ${GLASS}`}>
-            <div ref={hostRef} className="h-full w-full" />
-          </div>
-        </div>
-      </div>
-
-      {/* Mini lecteur flottant quand on fait défiler la page */}
-      <div
-        className={`relative -z-20 fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-full py-1.5 pl-1.5 pr-2 transition-all duration-300 ${GLASS} ${
-          started && !inView ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
-        }`}
-      >
-        <button
-          type="button"
-          onClick={() => sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })}
-          className="flex items-center gap-2.5 text-left"
-          aria-label="Revenir au lecteur"
-        >
-          <span className="vinyl-spin block h-9 w-9 overflow-hidden rounded-full" style={{ animationPlayState: playing ? "running" : "paused" }}>
-            <Cover key={track.videoId} videoId={track.videoId} src={covers[index]} alt="" />
-          </span>
-          <span className="max-w-[9rem] truncate text-sm">{track.titre}</span>
-        </button>
-        <button
-          type="button"
-          aria-label={playing ? "Pause" : "Lecture"}
-          onClick={togglePlay}
-          className="rounded-full bg-foreground p-2 text-background dark:text-black"
-        >
-          {playing ? <Pause className="h-4 w-4 fill-current" /> : <Play className="h-4 w-4 fill-current" />}
-        </button>
       </div>
     </div>
   )
