@@ -4,6 +4,9 @@ import "@fontsource-variable/inter"
 import "@fontsource/geist-pixel"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { MusicProvider } from "@/components/music-provider"
+import { getCovers } from "@/lib/covers"
+import { tracks } from "@/lib/tracks"
 
 // Votre fichier metadata (app/layout.tsx ou app/layout.jsx)
 
@@ -43,11 +46,13 @@ export const metadata: Metadata = {
   // 🌟 FIN DE L'AJOUT POUR LE FAVICON 🌟
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  // Vraies pochettes, cherchées côté serveur (voir lib/covers.ts)
+  const covers = await getCovers(tracks)
   return (
     <html lang="fr" suppressHydrationWarning>
       <body>
@@ -57,7 +62,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <MusicProvider covers={covers}>{children}</MusicProvider>
         </ThemeProvider>
       </body>
     </html>
