@@ -23,6 +23,8 @@ export type Project = {
   link?: ProjectLink
   /** Logiciel à installer : un fichier par système. */
   downloads?: ProjectDownload[]
+  /** Commandes à taper après le téléchargement. */
+  install?: { intro: string; steps: { title: string; text?: string; command: string }[] }
   /** Nature du projet (affichée dans la fiche). */
   kind: string
   /** À quoi sert le projet, pour qui. */
@@ -318,6 +320,15 @@ export const projects: Project[] = [
       { system: "Windows", note: "Bientôt disponible." },
       { system: "Mac", note: "Bientôt disponible." },
     ],
+    install: {
+      intro: "Une fois le fichier téléchargé, ouvre un terminal sur Ubuntu (Ctrl + Alt + T) et tape ces commandes, une par une.",
+      steps: [
+        { title: "Aller dans le dossier Téléchargements", command: 'cd "$(xdg-user-dir DOWNLOAD)"' },
+        { title: "Installer ScreenRic", text: "Ubuntu demande le mot de passe de l'ordinateur, puis ajoute tout seul ce qui manque.", command: "sudo apt install ./ScreenRic-Ubuntu.deb" },
+        { title: "Lancer ScreenRic", text: "Il se trouve aussi dans la liste des applications.", command: "screenric" },
+        { title: "Le désinstaller, si besoin", text: "Les vidéos enregistrées ne sont pas supprimées.", command: "sudo apt remove screenric" },
+      ],
+    },
     kind: "Logiciel de bureau (Python + Qt)",
     purpose:
       "ScreenRic est né d'une frustration : sur Ubuntu, le son se perdait pendant l'enregistrement de l'écran. Il garde la voix et le son du PC sur deux pistes séparées, pour baisser la musique sans toucher à la voix. Il sert à faire des démonstrations, des tutoriels, des cours ou des vidéos pour les réseaux sociaux, sans compte, sans filigrane et sans rien envoyer sur Internet.",
@@ -332,7 +343,7 @@ export const projects: Project[] = [
       { title: "Export", text: "Vidéo MP4 en taille d'origine, en Full HD ou en vertical 9:16 pour les réseaux sociaux." },
     ],
     howTo: [
-      { title: "Installer sur Ubuntu", steps: ["Télécharger le fichier ScreenRic-Ubuntu.deb.", "Ouvrir un terminal dans le dossier du fichier et lancer : sudo apt install ./ScreenRic-Ubuntu.deb", "Chercher « ScreenRic » dans les applications."] },
+      { title: "Installer sur Ubuntu", steps: ["Télécharger le fichier ScreenRic-Ubuntu.deb.", "Taper les commandes de la section Installation.", "Chercher « ScreenRic » dans les applications."] },
       { title: "Enregistrer et monter", steps: ["Choisir l'écran, une fenêtre ou une zone, puis le micro et le son du PC.", "Cliquer sur Enregistrer, puis arrêter depuis la petite barre flottante.", "Ouvrir la vidéo, couper, ajouter textes et transitions.", "Cliquer sur Exporter pour obtenir le fichier MP4."] },
     ],
     stack: [
