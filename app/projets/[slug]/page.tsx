@@ -3,6 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { DownloadButton } from "@/components/download-button"
+import { InstallSteps } from "@/components/install-steps"
 import { PlatformIcon, platformName } from "@/components/platform-icon"
 import { SiteHeader } from "@/components/site-header"
 import { getProject, projectGradient, projects } from "@/lib/projects"
@@ -102,6 +103,8 @@ export default function ProjectPage({ params }: Props) {
               className="object-cover"
             />
           </div>
+
+          <InstallSteps project={project} />
 
           {/* Informations */}
           <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_20rem]">
