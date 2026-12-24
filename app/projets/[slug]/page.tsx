@@ -206,7 +206,7 @@ export default function ProjectPage({ params }: Props) {
                 {project.downloads?.map((d) => (
                   <div key={d.system} className="flex items-center justify-between px-5 py-4">
                     <dt className="text-muted-foreground">{d.system}</dt>
-                    <dd>{d.href ? "Disponible" : "Bientôt"}</dd>
+                    <dd>{d.beta ? "Version de test" : "Disponible"}</dd>
                   </div>
                 ))}
                 <div className="flex items-center justify-between px-5 py-4">

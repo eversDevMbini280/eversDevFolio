@@ -6,10 +6,16 @@ export type ProjectLink = {
 
 export type ProjectDownload = {
   system: "Ubuntu" | "Windows" | "Mac"
-  /** Absent tant que la version n'est pas prête. */
-  href?: string
+  href: string
   /** Version, poids, ce qu'il faut savoir. */
   note: string
+  /** Mac : le fichier pour les puces Intel, `href` étant celui des puces Apple. */
+  intel?: string
+  intelNote?: string
+  /** Vrai tant que de vraies personnes ne l'ont pas essayé. */
+  beta?: boolean
+  /** Étapes après le téléchargement ; une commande s'affiche avec un bouton Copier. */
+  install: { intro: string; steps: { title: string; text?: string; command?: string }[] }
 }
 
 export type Project = {
@@ -23,8 +29,6 @@ export type Project = {
   link?: ProjectLink
   /** Logiciel à installer : un fichier par système. */
   downloads?: ProjectDownload[]
-  /** Commandes à taper après le téléchargement. */
-  install?: { intro: string; steps: { title: string; text?: string; command: string }[] }
   /** Nature du projet (affichée dans la fiche). */
   kind: string
   /** À quoi sert le projet, pour qui. */
@@ -315,20 +319,50 @@ export const projects: Project[] = [
       {
         system: "Ubuntu",
         href: "https://github.com/eversDevMbini280/ScreenRic/releases/latest/download/ScreenRic-Ubuntu.deb",
-        note: "Gratuit et open source. Pour Ubuntu 26.04, fichier .deb d'environ 6 Mo.",
+        note: "Gratuit et open source. Pour Ubuntu 26.04, environ 6 Mo.",
+        install: {
+          intro: "Une fois le fichier téléchargé, ouvre un terminal (Ctrl + Alt + T) et tape ces commandes, une par une.",
+          steps: [
+            { title: "Aller dans le dossier Téléchargements", command: 'cd "$(xdg-user-dir DOWNLOAD)"' },
+            { title: "Installer ScreenRic", text: "Ubuntu demande le mot de passe de l'ordinateur, puis ajoute tout seul ce qui manque.", command: "sudo apt install ./ScreenRic-Ubuntu.deb" },
+            { title: "Lancer ScreenRic", text: "Il se trouve aussi dans la liste des applications.", command: "screenric" },
+            { title: "Le désinstaller, si besoin", text: "Les vidéos enregistrées ne sont pas supprimées.", command: "sudo apt remove screenric" },
+          ],
+        },
       },
-      { system: "Windows", note: "Bientôt disponible." },
-      { system: "Mac", note: "Bientôt disponible." },
+      {
+        system: "Windows",
+        href: "https://github.com/eversDevMbini280/ScreenRic/releases/latest/download/ScreenRic-Windows.exe",
+        note: "Gratuit et open source. Version de test pour Windows 10 et 11, environ 85 Mo.",
+        beta: true,
+        install: {
+          intro: "Rien à taper : tout se fait à la souris.",
+          steps: [
+            { title: "Ouvrir le fichier ScreenRic-Windows.exe" },
+            { title: "Passer l'avertissement bleu de Windows", text: "Il apparaît parce que l'application est nouvelle et pas encore signée. Cliquer sur « Informations complémentaires », puis « Exécuter quand même »." },
+            { title: "Suivre l'installation", text: "ScreenRic apparaît ensuite dans le menu Démarrer." },
+            { title: "Le désinstaller, si besoin", text: "Paramètres, Applications, ScreenRic, Désinstaller. Les vidéos enregistrées ne sont pas supprimées." },
+          ],
+        },
+      },
+      {
+        system: "Mac",
+        href: "https://github.com/eversDevMbini280/ScreenRic/releases/latest/download/ScreenRic-Mac-Apple.dmg",
+        intel: "https://github.com/eversDevMbini280/ScreenRic/releases/latest/download/ScreenRic-Mac-Intel.dmg",
+        note: "Gratuit et open source. Version de test pour les Mac à puce Apple (M1 et plus récents), environ 92 Mo.",
+        intelNote: "Gratuit et open source. Version de test pour les Mac à puce Intel, environ 105 Mo.",
+        beta: true,
+        install: {
+          intro: "Rien à taper : tout se fait à la souris. Pour connaître la puce du Mac : menu Pomme, puis « À propos de ce Mac ».",
+          steps: [
+            { title: "Ouvrir le fichier .dmg et glisser ScreenRic dans Applications" },
+            { title: "Ouvrir ScreenRic une première fois", text: "Le Mac refuse, car l'application n'est pas encore signée. Aller dans Réglages Système, Confidentialité et sécurité, puis cliquer sur « Ouvrir quand même »." },
+            { title: "Autoriser l'enregistrement de l'écran", text: "Le Mac le demande au premier enregistrement. Accepter, puis fermer et rouvrir ScreenRic." },
+            { title: "À savoir", text: "Sur Mac, le micro s'enregistre, mais pas le son de l'ordinateur : le système ne le permet pas." },
+          ],
+        },
+      },
     ],
-    install: {
-      intro: "Une fois le fichier téléchargé, ouvre un terminal sur Ubuntu (Ctrl + Alt + T) et tape ces commandes, une par une.",
-      steps: [
-        { title: "Aller dans le dossier Téléchargements", command: 'cd "$(xdg-user-dir DOWNLOAD)"' },
-        { title: "Installer ScreenRic", text: "Ubuntu demande le mot de passe de l'ordinateur, puis ajoute tout seul ce qui manque.", command: "sudo apt install ./ScreenRic-Ubuntu.deb" },
-        { title: "Lancer ScreenRic", text: "Il se trouve aussi dans la liste des applications.", command: "screenric" },
-        { title: "Le désinstaller, si besoin", text: "Les vidéos enregistrées ne sont pas supprimées.", command: "sudo apt remove screenric" },
-      ],
-    },
     kind: "Logiciel de bureau (Python + Qt)",
     purpose:
       "ScreenRic est né d'une frustration : sur Ubuntu, le son se perdait pendant l'enregistrement de l'écran. Il garde la voix et le son du PC sur deux pistes séparées, pour baisser la musique sans toucher à la voix. Il sert à faire des démonstrations, des tutoriels, des cours ou des vidéos pour les réseaux sociaux, sans compte, sans filigrane et sans rien envoyer sur Internet.",
@@ -343,16 +377,16 @@ export const projects: Project[] = [
       { title: "Export", text: "Vidéo MP4 en taille d'origine, en Full HD ou en vertical 9:16 pour les réseaux sociaux." },
     ],
     howTo: [
-      { title: "Installer sur Ubuntu", steps: ["Télécharger le fichier ScreenRic-Ubuntu.deb.", "Taper les commandes de la section Installation.", "Chercher « ScreenRic » dans les applications."] },
+      { title: "Installer", steps: ["Télécharger le fichier : le site reconnaît le système de l'ordinateur.", "Suivre les étapes de la section Installation.", "Chercher « ScreenRic » dans les applications."] },
       { title: "Enregistrer et monter", steps: ["Choisir l'écran, une fenêtre ou une zone, puis le micro et le son du PC.", "Cliquer sur Enregistrer, puis arrêter depuis la petite barre flottante.", "Ouvrir la vidéo, couper, ajouter textes et transitions.", "Cliquer sur Exporter pour obtenir le fichier MP4."] },
     ],
     stack: [
       { label: "Langage et interface", value: "Python et Qt (PySide6)" },
-      { label: "Capture", value: "PipeWire et GStreamer, compatibles avec Wayland" },
+      { label: "Capture", value: "PipeWire et GStreamer sur Ubuntu (Wayland), FFmpeg sur Windows et Mac" },
       { label: "Montage et export", value: "FFmpeg ; l'aperçu et l'export partagent le même code de dessin" },
       { label: "Son", value: "NumPy pour repérer le rythme de la musique" },
       { label: "Qualité", value: "Tests automatiques sur GitHub, et paquet Ubuntu vérifié sur un système neuf" },
-      { label: "Systèmes", value: "Ubuntu 26.04 ; Windows et Mac à venir" },
+      { label: "Systèmes", value: "Ubuntu 26.04 ; Windows et Mac en version de test" },
       { label: "Licence", value: "MIT, code ouvert aux contributions" },
     ],
     color: { from: "#ff7a45", to: "#f0338f", solid: "#ff5a5f", rainbow: "#ec4899" },
