@@ -325,7 +325,7 @@ export const projects: Project[] = [
           steps: [
             { title: "Aller dans le dossier Téléchargements", command: 'cd "$(xdg-user-dir DOWNLOAD)"' },
             { title: "Installer ScreenRic", text: "Ubuntu demande le mot de passe de l'ordinateur, puis ajoute tout seul ce qui manque.", command: "sudo apt install ./ScreenRic-Ubuntu.deb" },
-            { title: "Lancer ScreenRic", text: "Il se trouve aussi dans la liste des applications.", command: "screenric" },
+            { title: "Lancer ScreenRic", text: "Il se trouve aussi dans la liste des applications. Les nouvelles versions arrivent ensuite avec les mises à jour d'Ubuntu.", command: "screenric" },
             { title: "Le désinstaller, si besoin", text: "Les vidéos enregistrées ne sont pas supprimées.", command: "sudo apt remove screenric" },
           ],
         },
@@ -339,8 +339,8 @@ export const projects: Project[] = [
           intro: "Rien à taper : tout se fait à la souris.",
           steps: [
             { title: "Ouvrir le fichier ScreenRic-Windows.exe" },
-            { title: "Passer l'avertissement bleu de Windows", text: "Il apparaît parce que l'application est nouvelle et pas encore signée. Cliquer sur « Informations complémentaires », puis « Exécuter quand même »." },
-            { title: "Suivre l'installation", text: "ScreenRic apparaît ensuite dans le menu Démarrer." },
+            { title: "Passer l'avertissement bleu de Windows", text: "Il apparaît parce que l'application est nouvelle : elle est signée MUPUNU InformatiX, mais Microsoft ne connaît pas encore cette signature. Cliquer sur « Informations complémentaires », puis « Exécuter quand même »." },
+            { title: "Suivre l'installation", text: "ScreenRic apparaît ensuite dans le menu Démarrer. Quand une nouvelle version sort, un bouton « Mettre à jour » s'affiche dans l'application." },
             { title: "Le désinstaller, si besoin", text: "Paramètres, Applications, ScreenRic, Désinstaller. Les vidéos enregistrées ne sont pas supprimées." },
           ],
         },
@@ -356,7 +356,7 @@ export const projects: Project[] = [
           intro: "Rien à taper : tout se fait à la souris. Pour connaître la puce du Mac : menu Pomme, puis « À propos de ce Mac ».",
           steps: [
             { title: "Ouvrir le fichier .dmg et glisser ScreenRic dans Applications" },
-            { title: "Ouvrir ScreenRic une première fois", text: "Le Mac refuse, car l'application n'est pas encore signée. Aller dans Réglages Système, Confidentialité et sécurité, puis cliquer sur « Ouvrir quand même »." },
+            { title: "Ouvrir ScreenRic une première fois", text: "Le Mac refuse, car Apple ne connaît pas la signature MUPUNU InformatiX. Aller dans Réglages Système, Confidentialité et sécurité, puis cliquer sur « Ouvrir quand même »." },
             { title: "Autoriser l'enregistrement de l'écran", text: "Le Mac le demande au premier enregistrement. Accepter, puis fermer et rouvrir ScreenRic." },
             { title: "À savoir", text: "Sur Mac, le micro s'enregistre, mais pas le son de l'ordinateur : le système ne le permet pas." },
           ],
