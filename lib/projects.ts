@@ -4,6 +4,14 @@ export type ProjectLink = {
   kind: "github" | "render" | "railway"
 }
 
+export type ProjectDownload = {
+  system: "Ubuntu" | "Windows" | "Mac"
+  /** Absent tant que la version n'est pas prête. */
+  href?: string
+  /** Version, poids, ce qu'il faut savoir. */
+  note: string
+}
+
 export type Project = {
   slug: string
   name: string
@@ -13,6 +21,8 @@ export type Project = {
   techs: string[]
   /** Absent quand le projet n'a pas de page publique (outil privé). */
   link?: ProjectLink
+  /** Logiciel à installer : un fichier par système. */
+  downloads?: ProjectDownload[]
   /** Nature du projet (affichée dans la fiche). */
   kind: string
   /** À quoi sert le projet, pour qui. */
@@ -285,6 +295,56 @@ export const projects: Project[] = [
       { label: "Déploiement", value: "Docker, avec une intégration continue prévue" },
     ],
     color: { from: "#a855f7", to: "#f43f5e", solid: "#a855f7", rainbow: "#ef4444" },
+  },
+  {
+    slug: "screenric",
+    name: "ScreenRic",
+    alt: "ScreenRic, l'éditeur vidéo avec un bandeau d'interview",
+    image: "/screenric.png",
+    description:
+      "Logiciel de bureau léger qui enregistre l'écran avec la voix et le son du PC, puis permet de monter la vidéo au même endroit : coupes, textes, transitions et export.",
+    techs: ["Python", "Qt", "FFmpeg", "Git"],
+    link: {
+      href: "https://github.com/eversDevMbini280/ScreenRic",
+      label: "Voir sur GitHub",
+      kind: "github",
+    },
+    downloads: [
+      {
+        system: "Ubuntu",
+        href: "https://github.com/eversDevMbini280/ScreenRic/releases/latest/download/ScreenRic-Ubuntu.deb",
+        note: "Gratuit et open source. Pour Ubuntu 26.04, fichier .deb d'environ 6 Mo.",
+      },
+      { system: "Windows", note: "Bientôt disponible." },
+      { system: "Mac", note: "Bientôt disponible." },
+    ],
+    kind: "Logiciel de bureau (Python + Qt)",
+    purpose:
+      "ScreenRic est né d'une frustration : sur Ubuntu, le son se perdait pendant l'enregistrement de l'écran. Il garde la voix et le son du PC sur deux pistes séparées, pour baisser la musique sans toucher à la voix. Il sert à faire des démonstrations, des tutoriels, des cours ou des vidéos pour les réseaux sociaux, sans compte, sans filigrane et sans rien envoyer sur Internet.",
+    features: [
+      { title: "Écran, fenêtre ou zone", text: "On filme tout l'écran, une seule fenêtre ou la zone que l'on trace, en 16:9, 9:16 ou carré. La webcam peut s'afficher dans une bulle." },
+      { title: "Deux pistes de son", text: "Le micro et le son du PC sont enregistrés à part. Chacun a son volume et ses fondus, et la voix se nettoie en un clic." },
+      { title: "Montage intégré", text: "Couper, supprimer, déplacer, annuler, ajouter de la musique, des photos ou d'autres vidéos. L'enregistrement d'origine n'est jamais modifié." },
+      { title: "Textes et étiquettes", text: "44 styles de texte, 31 étiquettes prêtes, 27 animations et 110 polices. On clique sur un texte dans la vidéo pour le déplacer ou l'agrandir." },
+      { title: "Bandeaux d'interview", text: "14 modèles animés pour présenter une personne avec son nom et sa fonction, comme à la télévision." },
+      { title: "66 transitions", text: "Chaque transition s'anime dans sa vignette : on voit l'effet avant de le choisir, et l'export est identique à l'aperçu." },
+      { title: "Montage sur le rythme", text: "ScreenRic repère les battements de la musique et cale les coupes dessus." },
+      { title: "Export", text: "Vidéo MP4 en taille d'origine, en Full HD ou en vertical 9:16 pour les réseaux sociaux." },
+    ],
+    howTo: [
+      { title: "Installer sur Ubuntu", steps: ["Télécharger le fichier ScreenRic-Ubuntu.deb.", "Ouvrir un terminal dans le dossier du fichier et lancer : sudo apt install ./ScreenRic-Ubuntu.deb", "Chercher « ScreenRic » dans les applications."] },
+      { title: "Enregistrer et monter", steps: ["Choisir l'écran, une fenêtre ou une zone, puis le micro et le son du PC.", "Cliquer sur Enregistrer, puis arrêter depuis la petite barre flottante.", "Ouvrir la vidéo, couper, ajouter textes et transitions.", "Cliquer sur Exporter pour obtenir le fichier MP4."] },
+    ],
+    stack: [
+      { label: "Langage et interface", value: "Python et Qt (PySide6)" },
+      { label: "Capture", value: "PipeWire et GStreamer, compatibles avec Wayland" },
+      { label: "Montage et export", value: "FFmpeg ; l'aperçu et l'export partagent le même code de dessin" },
+      { label: "Son", value: "NumPy pour repérer le rythme de la musique" },
+      { label: "Qualité", value: "Tests automatiques sur GitHub, et paquet Ubuntu vérifié sur un système neuf" },
+      { label: "Systèmes", value: "Ubuntu 26.04 ; Windows et Mac à venir" },
+      { label: "Licence", value: "MIT, code ouvert aux contributions" },
+    ],
+    color: { from: "#ff7a45", to: "#f0338f", solid: "#ff5a5f", rainbow: "#ec4899" },
   },
 ]
 

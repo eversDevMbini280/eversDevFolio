@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { DownloadButton } from "@/components/download-button"
 import { PlatformIcon, platformName } from "@/components/platform-icon"
 import { SiteHeader } from "@/components/site-header"
 import { getProject, projectGradient, projects } from "@/lib/projects"
@@ -76,6 +77,12 @@ export default function ProjectPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+
+            {project.downloads && (
+              <div className="anim-fade-up mt-8" style={delay(480)}>
+                <DownloadButton project={project} />
+              </div>
+            )}
           </div>
 
           {/* Visuel */}
@@ -193,6 +200,12 @@ export default function ProjectPage({ params }: Props) {
                     )}
                   </dd>
                 </div>
+                {project.downloads?.map((d) => (
+                  <div key={d.system} className="flex items-center justify-between px-5 py-4">
+                    <dt className="text-muted-foreground">{d.system}</dt>
+                    <dd>{d.href ? "Disponible" : "Bientôt"}</dd>
+                  </div>
+                ))}
                 <div className="flex items-center justify-between px-5 py-4">
                   <dt className="text-muted-foreground">Projet</dt>
                   <dd className="tabular">
